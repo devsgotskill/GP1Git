@@ -98,7 +98,7 @@ public class StalkerEnemy : EnemyBase
 
     }
 
-    private void Update()
+    public override void UpdateEnemy()
     {
         switch (current_state)
         {
@@ -115,6 +115,6 @@ public class StalkerEnemy : EnemyBase
                 HurtBehavior();
                 break;
         }
-        CheckDeath();
+        //CheckDeath();
     }
 }

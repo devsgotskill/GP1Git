@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
@@ -13,13 +14,14 @@ public class ShamblerEnemy : EnemyBase
     [SerializeField] protected float attack_time = 2;
     [SerializeField] protected float hurt_time = 1;
 
-    
 
     private void Awake()
     {
         hit_box.enabled = false;
         hit_box.GetComponent<EnemyHitBox>().Initialise(attack_damage);
     }
+
+
 
     public void IdleBehavior()
     {
@@ -109,7 +111,7 @@ public class ShamblerEnemy : EnemyBase
         
     }
 
-    private void Update()
+    public override void UpdateEnemy()
     {
         switch (current_state)
         {
@@ -126,6 +128,6 @@ public class ShamblerEnemy : EnemyBase
                 HurtBehavior();
                 break;
         }
-        CheckDeath();
+        //CheckDeath();
     }
 }

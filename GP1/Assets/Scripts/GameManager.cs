@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 
 public class GameManager : StateMachine
@@ -9,6 +10,12 @@ public class GameManager : StateMachine
     private void Awake()
     {
         Instance = this;
+    }
+
+    public void AddEnemy(EnemyBase enemy)
+    {
+        PlayingState playingState = (PlayingState)GetState<PlayingState>();
+        playingState.AddEnemy(enemy);
     }
 
     void Start()

@@ -22,9 +22,14 @@ public class PlayingState : State
 
     // Will need a list of enemies, the refernce to the player
 
-    private List<GameObject> _enemies;
+    private List<EnemyBase> _enemies = new List<EnemyBase>();
 
     [SerializeField] private Player _player;
+
+    public void AddEnemy(EnemyBase enemy)
+    {
+        _enemies.Add(enemy);
+    }
 
 
     public override void UpdateState()
@@ -33,8 +38,23 @@ public class PlayingState : State
 
         _player.UpdatePlayer();
 
+        for (int i = _enemies.Count - 1; i >= 0; i--)
+        {
+            if (_enemies[i].IsDead())
+            {
+                GameObject enemyToDestroy = _enemies[i].gameObject;
+                _enemies.Remove(_enemies[i]);
+                Destroy(enemyToDestroy);
+            }
+            else
+            {
+                _enemies[i].UpdateEnemy();
+            }
+        }
+
         if (_inputActions.Player.Pause.WasPressedThisFrame())
         {
+            Debug.Log("Pausing game");
             GameManager.Instance.SwitchState<PauseState>();
         }
 

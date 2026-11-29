@@ -10,7 +10,7 @@ public class CasterEnemy : ShamblerEnemy
     {
         hit_box = null;
     }
-    private void Update()
+    public override void UpdateEnemy()
     {
         switch (current_state)
         {
@@ -27,7 +27,7 @@ public class CasterEnemy : ShamblerEnemy
                 HurtBehavior();
                 break;
         }
-        CheckDeath();
+        //CheckDeath();
     }
 
     public new void AttackBehavior()

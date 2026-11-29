@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.AI;
@@ -25,6 +26,34 @@ public class EnemyBase : MonoBehaviour, IDamageable
     protected enemy_states current_state = enemy_states.idle_state;
     protected float countdown_timer;
 
+    // Pierre - Code for adding enemies to the GameManager so they can be updated only within the PlayinState
+
+    private void OnEnable()
+    {
+        Register();
+    }
+
+    private IEnumerator RetryRegistration()
+    {
+        yield return null;
+        if (GameManager.Instance != null)
+            GameManager.Instance.AddEnemy(this);
+    }
+
+    private void Register()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.AddEnemy(this);
+        }
+        else
+        {
+            StartCoroutine(RetryRegistration());
+        }
+    }
+
+    // End of self registration code
+
     public virtual void TakeDamage(int damage)
     {
         health -= damage;
@@ -45,11 +74,14 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
     // Add a detect knockback function that log's the player's position at the time of attack and applies that to the enemy...perchance
 
-    public void CheckDeath()
+    public virtual void UpdateEnemy() { }
+
+    public bool IsDead()
     {
         if (health <= 0)
         {
-            Destroy(gameObject);
+            return true;
         }
+        return false;
     }
 }
