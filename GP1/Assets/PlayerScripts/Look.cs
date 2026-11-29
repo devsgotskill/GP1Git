@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class Look : MonoBehaviour
@@ -8,7 +7,7 @@ public class Look : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
 
     [Header("Mouse Settings")]
-    [SerializeField] private float mouseSensitivity;
+    [SerializeField] private float mouseSensitivity = 100f;
     [SerializeField] private float topClamp = 90f;
     [SerializeField] private float bottomClamp = -90f;
 
@@ -51,6 +50,8 @@ public class Look : MonoBehaviour
     private void Awake()
     {
         inputActions = new PlayerInputActions();
+
+        mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity", mouseSensitivity);
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

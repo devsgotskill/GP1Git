@@ -9,10 +9,14 @@ public class Menu : MonoBehaviour
     }
     public void SettingsButton()
     {
-        // Gold level settings menu if we need
+        SceneManager.LoadScene("Scenes/Settings");
     }
     public void ExitButton()
     {
         Application.Quit();
+    }
+    public void BackButton()
+    {
+        SceneManager.LoadScene("Scenes/Menu");
     }
 }

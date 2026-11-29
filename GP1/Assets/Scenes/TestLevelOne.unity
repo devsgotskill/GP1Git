@@ -1998,6 +1998,7 @@ MonoBehaviour:
   _reloadIncreaseMultiplier: 0.5
   _randomOffsetFloat: 0
   _offsetDirectionCooldown: 0.25
+  enableNaturalFear: 1
 --- !u!4 &902308568
 Transform:
   m_ObjectHideFlags: 0
@@ -5673,7 +5674,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Look
   cameraTransform: {fileID: 990058520}
-  mouseSensitivity: 20
+  playerMovement: {fileID: 0}
+  mouseSensitivity: 100
   topClamp: 90
   bottomClamp: -90
   enableHeadBob: 1
@@ -5690,6 +5692,7 @@ MonoBehaviour:
   verticalTilt: 3
   tiltSmoothness: 5
   recoilCameraMultiplier: 0.4
+  maxRecoilCameraMultiplier: 0.5
   recoilCameraSmoothness: 13
 --- !u!114 &1849457768
 MonoBehaviour:

@@ -685,7 +685,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Look
   cameraTransform: {fileID: 1828974632}
-  playerMovement: {fileID: 0}
+  playerMovement: {fileID: 784593693}
   mouseSensitivity: 20
   topClamp: 90
   bottomClamp: -90
