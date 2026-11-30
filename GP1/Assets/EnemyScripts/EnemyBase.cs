@@ -32,6 +32,20 @@ public class EnemyBase : MonoBehaviour, IDamageable
     {
         Register();
     }
+    
+    // Pierre - DAMIAN IF U CAN GET THEM OFF THE ROLLER SKATES THAT WOULD BE TIGHT THANKS
+    //
+    public void EnableEnemyNavMeshAgent()
+    {
+        agent_reference.isStopped = false;
+    }
+
+    public void DisableEnemyNavMeshAgent()
+    {
+        agent_reference.isStopped = true;
+    }
+    //
+    // END OF ROLLER SKATING CODE
 
     private IEnumerator RetryRegistration()
     {
