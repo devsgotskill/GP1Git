@@ -3,43 +3,32 @@ using UnityEngine;
 
 public class Door : MonoBehaviour
 {
-    [SerializeField] protected GameObject door;
+    [SerializeField] private GameObject door;
     [SerializeField] private KeyCard keycard;
-    
-    protected float move_speed = 1;
 
-    private Vector3 old_pos;
-    private Vector3 move_pos;
-    private bool door_moving;
+    [HideInInspector] public float move_speed = 1;
+    [HideInInspector] public bool door_touched = false;
 
-    public void Start()
-    {
-        door_moving = false;
-    }
+    [Header("Modify")]
+    [SerializeField] private float new_pos;
 
     //Playing state function
-    public void MoveDoor()
+    public void MoveDoorUp()
     {
-        old_pos = new Vector3(door.transform.position.x, door.transform.position.y, door.transform.position.z);
-        move_pos = new Vector3(door.transform.position.x, door.transform.position.y - 6, door.transform.position.z);
-        door_moving = true;
-    }
+        if (door_touched == true)
+        { 
+           Vector3 move_pos = new Vector3(door.transform.position.x, new_pos, door.transform.position.z);
 
-    public void Update()
-    {
-        if (door_moving)
-        {
-            door.transform.position = Vector3.MoveTowards(door.transform.position, move_pos, 1 * Time.deltaTime);
+           door.transform.position = Vector3.MoveTowards(door.transform.position, move_pos, move_speed * Time.deltaTime);
         }
-        
+
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        //if (collision.gameObject.CompareTag("Player")) 
-        //{
-        //    Debug.Log("Reached");
-        //    MoveDoor();
-        //} 
+        if (collision.gameObject.layer == 6 && keycard.GetComponent<KeyCard>().keycard_acquired == true)
+        {
+            door_touched = true;
+        }
     }
 }
