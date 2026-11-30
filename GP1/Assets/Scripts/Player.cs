@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -8,8 +9,15 @@ public class Player : MonoBehaviour, IDamageable
     [SerializeField] private int _maxHealth;
     [SerializeField] private int _revolverExtraAmmo;
     [SerializeField] private int _maxRevolverAmmo;
+    [SerializeField] private int _scorpionExtraAmmo;
+    [SerializeField] private int _maxScorpionAmmo;
 
     [SerializeField] private Revolver _revolver;
+    [SerializeField] private Scorpion _scorpion;
+
+    [SerializeField] private List<IWeapon> _weapons = new List<IWeapon>();
+    [SerializeField] private IWeapon _currentWeapon;
+
     [SerializeField] private Flashlight _flashlight;
 
     private PlayerInputActions _inputActions;
@@ -29,6 +37,13 @@ public class Player : MonoBehaviour, IDamageable
         {
             _health = GameDataManager.Instance.Health;
         }
+
+        _weapons.Add(_revolver);
+        _weapons.Add(_scorpion);
+
+        foreach (var weapon in _weapons)
+            if (weapon.GetType() == typeof(Revolver))
+                _currentWeapon = weapon;
     }
 
     private void OnEnable()
@@ -43,9 +58,23 @@ public class Player : MonoBehaviour, IDamageable
 
     public void UpdatePlayer()
     {
+        if (_inputActions.Player.SwitchRevolver.WasPressedThisFrame())
+        {
+            foreach (var weapon in _weapons)
+                if (weapon.GetType() == typeof(Revolver))
+                    _currentWeapon = weapon;
+        }
+        if (_inputActions.Player.SwitchScorpion.WasPressedThisFrame())
+        {
+            foreach (var weapon in _weapons)
+                if (weapon.GetType() == typeof(Scorpion))
+                    _currentWeapon = weapon;
+        }
+
+
         if (_inputActions.Player.Reload.WasPressedThisFrame())
         {
-            _revolver.Reload();
+            _currentWeapon.Reload();
             Debug.Log("Reloading weapon");
         }
 
@@ -55,10 +84,9 @@ public class Player : MonoBehaviour, IDamageable
             Debug.Log("Toggle flashlight");
         }
 
-        if (_inputActions.Player.Shoot.WasPressedThisFrame())
+        if (_inputActions.Player.Shoot.IsPressed())
         {
-            _revolver.FireWeapon();
-            Debug.Log("SHOTS FIRED SHOTS FIRED");
+            _currentWeapon.FireWeapon();
         }
 
         if (_health <= 0)
@@ -68,6 +96,7 @@ public class Player : MonoBehaviour, IDamageable
         }
 
         _revolver.UpdateRevolver();
+        _scorpion.UpdateScorpion();
         _flashlight.UpdateFlashlight();
     }
 
@@ -100,6 +129,6 @@ public class Player : MonoBehaviour, IDamageable
 
     public string CurrentAmmunition()
     {
-        return _revolver.Ammo();
+        return _currentWeapon.CurrentAmmunition();
     }
 }

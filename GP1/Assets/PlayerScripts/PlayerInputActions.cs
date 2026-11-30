@@ -191,6 +191,26 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""SwitchRevolver"",
+                    ""type"": ""Button"",
+                    ""id"": ""1066b881-3edb-49b4-a320-b2faf1fad775"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""SwitchScorpion"",
+                    ""type"": ""Button"",
+                    ""id"": ""f2eab3da-2a36-495b-a42f-b93f132c0380"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -347,6 +367,28 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c9c9949d-7dea-41da-9893-b68ecc0f1482"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SwitchRevolver"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""98b8a486-5366-4284-b2ac-5f780582e834"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SwitchScorpion"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -365,6 +407,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Player_Reload = m_Player.FindAction("Reload", throwIfNotFound: true);
         m_Player_Flashlight = m_Player.FindAction("Flashlight", throwIfNotFound: true);
         m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
+        m_Player_SwitchRevolver = m_Player.FindAction("SwitchRevolver", throwIfNotFound: true);
+        m_Player_SwitchScorpion = m_Player.FindAction("SwitchScorpion", throwIfNotFound: true);
     }
 
     ~@PlayerInputActions()
@@ -455,6 +499,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Reload;
     private readonly InputAction m_Player_Flashlight;
     private readonly InputAction m_Player_Pause;
+    private readonly InputAction m_Player_SwitchRevolver;
+    private readonly InputAction m_Player_SwitchScorpion;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -506,6 +552,14 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Pause".
         /// </summary>
         public InputAction @Pause => m_Wrapper.m_Player_Pause;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SwitchRevolver".
+        /// </summary>
+        public InputAction @SwitchRevolver => m_Wrapper.m_Player_SwitchRevolver;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SwitchScorpion".
+        /// </summary>
+        public InputAction @SwitchScorpion => m_Wrapper.m_Player_SwitchScorpion;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -562,6 +616,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Pause.started += instance.OnPause;
             @Pause.performed += instance.OnPause;
             @Pause.canceled += instance.OnPause;
+            @SwitchRevolver.started += instance.OnSwitchRevolver;
+            @SwitchRevolver.performed += instance.OnSwitchRevolver;
+            @SwitchRevolver.canceled += instance.OnSwitchRevolver;
+            @SwitchScorpion.started += instance.OnSwitchScorpion;
+            @SwitchScorpion.performed += instance.OnSwitchScorpion;
+            @SwitchScorpion.canceled += instance.OnSwitchScorpion;
         }
 
         /// <summary>
@@ -603,6 +663,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Pause.started -= instance.OnPause;
             @Pause.performed -= instance.OnPause;
             @Pause.canceled -= instance.OnPause;
+            @SwitchRevolver.started -= instance.OnSwitchRevolver;
+            @SwitchRevolver.performed -= instance.OnSwitchRevolver;
+            @SwitchRevolver.canceled -= instance.OnSwitchRevolver;
+            @SwitchScorpion.started -= instance.OnSwitchScorpion;
+            @SwitchScorpion.performed -= instance.OnSwitchScorpion;
+            @SwitchScorpion.canceled -= instance.OnSwitchScorpion;
         }
 
         /// <summary>
@@ -713,5 +779,19 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPause(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SwitchRevolver" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSwitchRevolver(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SwitchScorpion" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSwitchScorpion(InputAction.CallbackContext context);
     }
 }
