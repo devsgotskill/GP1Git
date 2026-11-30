@@ -55,7 +55,7 @@ public class Revolver : MonoBehaviour, IWeapon
         if (_weaponState != WeaponState.ReadyToFire || _currentAmmo == 0)
             return;
 
-        FearManager.Instance.TriggerRecoil();
+        FearManager.Instance.TriggerRevolverRecoil();
 
         RectTransform crosshairRect = FearManager.Instance.GetCrosshair().GetComponent<RectTransform>();
 
@@ -69,9 +69,9 @@ public class Revolver : MonoBehaviour, IWeapon
             hitPos = hit.point;
 
             currentDamageable?.TakeDamage(_shotDamage);
-
-            _currentAmmo--;
         }
+
+        _currentAmmo--;
 
         _weaponState = WeaponState.ShotCooldown;
     }
@@ -90,6 +90,14 @@ public class Revolver : MonoBehaviour, IWeapon
             _extraAmmo = _maxExtraAmmo;
     }
 
+
+    void Start()
+    {
+        // this needs to be set as initialize potentially, or just set this in the variables above.
+        _currentAmmo = _maxAmmo;
+    }
+
+
     public void UpdateRevolver()
     {
         if (_weaponState == WeaponState.Reloading)
@@ -102,7 +110,9 @@ public class Revolver : MonoBehaviour, IWeapon
 
             _elapsedTimeReloading += Time.deltaTime;
 
-            if (_elapsedTimeReloading > _timeToReloadBullet + FearManager.Instance.RevolverReloadOffset()
+
+            if (_elapsedTimeReloading > _timeToReloadBullet + FearManager.Instance.RevolverReloadOffset() 
+
                 && _currentAmmo < _maxAmmo)
             {
                 _elapsedTimeReloading = 0.0f;
@@ -110,6 +120,7 @@ public class Revolver : MonoBehaviour, IWeapon
                 _extraAmmo--;
             }
             else if (_currentAmmo == _maxAmmo)
+
             {
                 _weaponState = WeaponState.ReadyToFire;
             }
@@ -126,7 +137,7 @@ public class Revolver : MonoBehaviour, IWeapon
         }
     }
 
-    public string Ammo()
+    public string CurrentAmmunition()
     {
         return _currentAmmo + " / " + _extraAmmo;
     }

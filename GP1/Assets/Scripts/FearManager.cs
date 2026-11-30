@@ -17,13 +17,22 @@ public class FearManager : MonoBehaviour
 
 
     [Header("Revolver variables")]
-    [SerializeField] private float _recoilUpTime;
-    [SerializeField] private float _recoilDownTime;
+    [SerializeField] private float _recoilUpTimeRevovler;
+    [SerializeField] private float _recoilDownTimeRevovler;
+    [SerializeField] private float _recoilUpTimeScorpion;
+    [SerializeField] private float _recoilDownTimeScorpion;
     [SerializeField] private float _reloadIncreaseMultiplier;
     private float _recoilTime;
     private Vector3 _recoilOffset, _currentRecoilOffset, _zeroRecoilOffset;
     private bool _recoilUp;
     private bool _recoiling;
+    private CurrentWeapon _currentWeapon;
+
+    private enum CurrentWeapon
+    {
+        Revolver,
+        Scorpion,
+    }
 
 
     [Header("Fear crosshair offset variables")]
@@ -41,6 +50,8 @@ public class FearManager : MonoBehaviour
 
     public void Start()
     {
+        _currentWeapon = CurrentWeapon.Revolver;
+
         _center = _crosshair.transform.position;
         _prev = _crosshair.transform.position;
         _next = _crosshair.transform.position;
@@ -75,14 +86,34 @@ public class FearManager : MonoBehaviour
         UpdateCrosshairPosition();
     }
 
-    public void TriggerRecoil()
+    public void TriggerRevolverRecoil()
     {
+        _currentWeapon = CurrentWeapon.Revolver;
+
         _recoiling = true;
         _recoilOffset = new Vector3(0, 100, 0);
         _recoilUp = true;
     }
 
-    private void HandleRecoil()
+    public void TriggerScorpionRecoil()
+    {
+        _currentWeapon = CurrentWeapon.Scorpion;
+
+        _recoiling = true;
+
+        float recoilOffsetDirection = Random.Range(0.0f, 360.0f);
+
+        float angle = recoilOffsetDirection * Mathf.Deg2Rad;
+
+        _recoilOffset += new Vector3(Mathf.Cos(angle) * 20,
+                                      Mathf.Sin(angle) * 20,
+                                      0);
+
+
+        _recoilUp = true;
+    }
+
+    private void HandleRecoil(float recoilUpTime, float recoilDownTime)
     {
         //recoil code
 
@@ -91,14 +122,14 @@ public class FearManager : MonoBehaviour
         {
 
             _recoilTime += Time.deltaTime;
-            _currentRecoilOffset = new Vector3(Mathf.Lerp(_zeroRecoilOffset.x, _recoilOffset.x, _recoilTime / _recoilUpTime),
-                                               Mathf.Lerp(_zeroRecoilOffset.y, _recoilOffset.y, _recoilTime / _recoilUpTime),
+            _currentRecoilOffset = new Vector3(Mathf.Lerp(_zeroRecoilOffset.x, _recoilOffset.x, _recoilTime / recoilUpTime),
+                                               Mathf.Lerp(_zeroRecoilOffset.y, _recoilOffset.y, _recoilTime / recoilUpTime),
                                                0);
-            if (_recoilTime > _recoilUpTime)
+            if (_recoilTime > recoilUpTime)
             {
                 _recoilUp = false;
 
-                _recoilTime -= _recoilUpTime;
+                _recoilTime -= recoilUpTime;
             }
 
         }
@@ -106,22 +137,31 @@ public class FearManager : MonoBehaviour
         {
 
             _recoilTime += Time.deltaTime;
-            _currentRecoilOffset = new Vector3(Mathf.Lerp(_recoilOffset.x, _zeroRecoilOffset.x, _recoilTime / _recoilDownTime),
-                                               Mathf.Lerp(_recoilOffset.y, _zeroRecoilOffset.y, _recoilTime / _recoilDownTime),
+            _currentRecoilOffset = new Vector3(Mathf.Lerp(_recoilOffset.x, _zeroRecoilOffset.x, _recoilTime / recoilDownTime),
+                                               Mathf.Lerp(_recoilOffset.y, _zeroRecoilOffset.y, _recoilTime / recoilDownTime),
                                                0);
 
-            if (_recoilTime > _recoilDownTime)
+            if (_recoilTime > recoilDownTime)
             {
                 _recoilUp = true;
                 _recoiling = false;
                 _recoilTime = 0.0f;
+                _recoilOffset = new Vector3(0, 0, 0);
             }
         }
     }
 
     private void UpdateCrosshairPosition()
     {
-        HandleRecoil();
+        switch (_currentWeapon)
+        {
+            case CurrentWeapon.Revolver:
+                HandleRecoil(_recoilUpTimeRevovler, _recoilDownTimeRevovler);
+                break;
+            case CurrentWeapon.Scorpion:
+                HandleRecoil(_recoilUpTimeScorpion, _recoilDownTimeScorpion);
+                break;
+        }
 
         // handle fear sway
         _crosshair.transform.position = new Vector3(Mathf.Lerp(_prev.x, _next.x, _timeSinceOffsetDirectionSwitch / _offsetDirectionCooldown), 
