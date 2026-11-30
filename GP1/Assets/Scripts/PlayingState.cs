@@ -22,7 +22,21 @@ public class PlayingState : State
         _inputActions.Player.Disable();
     }
 
-    // Will need a list of enemies, the refernce to the player
+    public override void EnterState()
+    {
+        foreach (var enemy in _enemies)
+        {
+            enemy.EnableEnemyNavMeshAgent();
+        }
+    }
+
+    public override void ExitState()
+    {
+        foreach (var enemy in _enemies)
+        {
+            enemy.DisableEnemyNavMeshAgent();
+        }
+    }
 
     private List<EnemyBase> _enemies = new List<EnemyBase>();
 
@@ -60,6 +74,8 @@ public class PlayingState : State
             GameManager.Instance.SwitchState<PauseState>();
         }
         
+
+        // TODO - refactor
         door.MoveDoorUp();
         end_level_trigger.MoveDoorDown();
 
