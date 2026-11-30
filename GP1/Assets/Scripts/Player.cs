@@ -13,21 +13,33 @@ public class Player : MonoBehaviour, IDamageable
     [SerializeField] private Flashlight _flashlight;
 
     private PlayerInputActions _inputActions;
+    private void Start()
+    {
+        if (!GameDataManager.Instance.HasSavedData())
+        {
+            GameDataManager.Instance.SavePlayerData(_health, _revolver.CurrentAmmo(), _revolver.ReserveAmmo());
+        }
+    }
 
     private void Awake()
     {
         _inputActions = new PlayerInputActions();
+
+        if (GameDataManager.Instance != null && GameDataManager.Instance.HasSavedData())
+        {
+            _health = GameDataManager.Instance.Health;
+        }
     }
 
     private void OnEnable()
     {
         _inputActions.Player.Enable();
     }
+
     private void OnDisable()
     {
         _inputActions.Player.Disable();
     }
-
 
     public void UpdatePlayer()
     {
@@ -52,13 +64,17 @@ public class Player : MonoBehaviour, IDamageable
         if (_health <= 0)
         {
             SceneManager.LoadScene("Scenes/Menu");
+            return;
         }
 
         _revolver.UpdateRevolver();
         _flashlight.UpdateFlashlight();
     }
 
-
+    public void SavePlayerData()
+    {
+        GameDataManager.Instance.SavePlayerData(_health, _revolver.CurrentAmmo(), _revolver.ReserveAmmo());
+    }
 
     public void AddBattery()
     {
@@ -73,16 +89,13 @@ public class Player : MonoBehaviour, IDamageable
     public void AddHealth(int healthAmount = 50)
     {
         _health += healthAmount;
-        if (_health > _maxHealth)
-            _health = _maxHealth;
+
+        if (_health > _maxHealth) _health = _maxHealth;
     }
 
     public void TakeDamage(int damage_taken)
     {
         _health -= damage_taken;
-        /*
-         * if (_health <= 0) { Scenemanger.LoadScene("Menu"); }
-         */
     }
 
     public string CurrentAmmunition()
