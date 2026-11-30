@@ -487,6 +487,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayingState
   door: {fileID: 1183393021}
+  end_level_trigger: {fileID: 0}
   _player: {fileID: 1849457766}
 --- !u!4 &357004235
 Transform:
@@ -2047,8 +2048,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndLevelTrigger
   door: {fileID: 0}
-  keycard: {fileID: 0}
-  new_pos: 0.39
   triggerbox: {fileID: 903395055}
   timer: 1
   new_pos: 0
@@ -2721,6 +2720,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   door: {fileID: 1183393019}
   keycard: {fileID: 488961316}
+  move_speed: 1
+  door_touched: 0
   new_pos: 3
 --- !u!65 &1183393022
 BoxCollider:
@@ -3018,7 +3019,7 @@ MonoBehaviour:
   States:
   - {fileID: 357004234}
   - {fileID: 79506474}
-  CurrentState: {fileID: 0}
+  CurrentState: {fileID: 357004234}
 --- !u!4 &1294284771
 Transform:
   m_ObjectHideFlags: 0
