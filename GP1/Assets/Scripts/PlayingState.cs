@@ -6,6 +6,7 @@ public class PlayingState : State
 {
     private PlayerInputActions _inputActions;
     [SerializeField] private Door door;
+    [SerializeField] private EndLevelTrigger end_level_trigger;
 
     private void Awake()
     {
@@ -58,8 +59,9 @@ public class PlayingState : State
             Debug.Log("Pausing game");
             GameManager.Instance.SwitchState<PauseState>();
         }
-
-        door.MoveDoor();
+        
+        door.MoveDoorUp();
+        end_level_trigger.MoveDoorDown();
 
         // Player, enemies, etc will be updated through here later on,
         // along with the input necessary to change to other states such

@@ -2,19 +2,28 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class EndLevelTrigger : Door
+public class EndLevelTrigger : MonoBehaviour
 {
+    [SerializeField] private Door door;
     [SerializeField] private GameObject triggerbox;
     [SerializeField] private float timer;
-
     [SerializeField] private float new_pos;
+
+    public void MoveDoorDown()
+    {
+        if (door.door_touched == false)
+        {
+            Vector3 move_pos_down = new Vector3(door.transform.position.x, new_pos, door.transform.position.z);
+
+            door.transform.position = Vector3.MoveTowards(door.transform.position, move_pos_down, door.move_speed * Time.deltaTime);  
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        Vector3 move_pos_down = new Vector3(door.transform.position.x, new_pos, door.transform.position.z);
-
         if (other.gameObject.layer == 6)
         {
-            MoveDoor();
+            door.door_touched = false;
         }
     }
 
