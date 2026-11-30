@@ -7,8 +7,10 @@ public class Player : MonoBehaviour, IDamageable
 {
     [SerializeField] private int _health;
     [SerializeField] private int _maxHealth;
+
     [SerializeField] private int _revolverExtraAmmo;
     [SerializeField] private int _maxRevolverAmmo;
+
     [SerializeField] private int _scorpionExtraAmmo;
     [SerializeField] private int _maxScorpionAmmo;
 
@@ -21,29 +23,36 @@ public class Player : MonoBehaviour, IDamageable
     [SerializeField] private Flashlight _flashlight;
 
     private PlayerInputActions _inputActions;
-    private void Start()
-    {
-        if (!GameDataManager.Instance.HasSavedData())
-        {
-            GameDataManager.Instance.SavePlayerData(_health, _revolver.CurrentAmmo(), _revolver.ReserveAmmo());
-        }
-    }
+    private bool _hasScorpion;
 
     private void Awake()
     {
         _inputActions = new PlayerInputActions();
 
-        if (GameDataManager.Instance != null && GameDataManager.Instance.HasSavedData())
+        if (GameDataManager.Instance != null)
         {
-            _health = GameDataManager.Instance.Health;
+            _hasScorpion = GameDataManager.Instance.HasScorpion;
+
+            if (GameDataManager.Instance.HasSavedData())
+            {
+                _health = GameDataManager.Instance.Health;
+            }
         }
 
         _weapons.Add(_revolver);
         _weapons.Add(_scorpion);
 
-        foreach (var weapon in _weapons)
-            if (weapon.GetType() == typeof(Revolver))
-                _currentWeapon = weapon;
+        _currentWeapon = _revolver;
+
+        Debug.Log("Player initialized. Has Scorpion: " + _hasScorpion);
+    }
+
+    private void Start()
+    {
+        if (!GameDataManager.Instance.HasSavedData())
+        {
+            SavePlayerData();
+        }
     }
 
     private void OnEnable()
@@ -60,17 +69,24 @@ public class Player : MonoBehaviour, IDamageable
     {
         if (_inputActions.Player.SwitchRevolver.WasPressedThisFrame())
         {
-            foreach (var weapon in _weapons)
-                if (weapon.GetType() == typeof(Revolver))
-                    _currentWeapon = weapon;
-        }
-        if (_inputActions.Player.SwitchScorpion.WasPressedThisFrame())
-        {
-            foreach (var weapon in _weapons)
-                if (weapon.GetType() == typeof(Scorpion))
-                    _currentWeapon = weapon;
+            _currentWeapon = _revolver;
+            Debug.Log("Switched to Revolver");
         }
 
+        if (_inputActions.Player.SwitchScorpion.WasPressedThisFrame())
+        {
+            Debug.Log("Scorpion switch pressed. Ownership: " + _hasScorpion);
+
+            if (_hasScorpion)
+            {
+                _currentWeapon = _scorpion;
+                Debug.Log("Switched to Scorpion");
+            }
+            else
+            {
+                Debug.Log("Cannot switch to Scorpion. Weapon not unlocked!");
+            }
+        }
 
         if (_inputActions.Player.Reload.WasPressedThisFrame())
         {
@@ -102,7 +118,27 @@ public class Player : MonoBehaviour, IDamageable
 
     public void SavePlayerData()
     {
-        GameDataManager.Instance.SavePlayerData(_health, _revolver.CurrentAmmo(), _revolver.ReserveAmmo());
+        GameDataManager.Instance.SavePlayerData(
+            _health,
+            _revolver.CurrentAmmo(),
+            _revolver.ReserveAmmo(),
+            _scorpion.CurrentAmmo(),
+            _scorpion.ReserveAmmo()
+        );
+    }
+
+    public void UnlockScorpion()
+    {
+        _hasScorpion = true;
+        GameDataManager.Instance.UnlockScorpion();
+
+        Debug.Log("Scorpion unlocked!");
+        Debug.Log("Has Scorpion: " + _hasScorpion);
+    }
+
+    public bool HasScorpion()
+    {
+        return _hasScorpion;
     }
 
     public void AddBattery()
@@ -115,11 +151,17 @@ public class Player : MonoBehaviour, IDamageable
         _revolver.AddAmmo();
     }
 
+    public void AddScorpionAmmo()
+    {
+        _scorpion.AddAmmo();
+    }
+
     public void AddHealth(int healthAmount = 50)
     {
         _health += healthAmount;
 
-        if (_health > _maxHealth) _health = _maxHealth;
+        if (_health > _maxHealth)
+            _health = _maxHealth;
     }
 
     public void TakeDamage(int damage_taken)

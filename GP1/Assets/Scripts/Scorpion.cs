@@ -28,15 +28,36 @@ public class Scorpion : MonoBehaviour, IWeapon
     private void Awake()
     {
         _inputActions = new PlayerInputActions();
+
+        if (GameDataManager.Instance != null && GameDataManager.Instance.HasSavedData())
+        {
+            _currentAmmo = GameDataManager.Instance.CurrentScorpionAmmo;
+            _extraAmmo = GameDataManager.Instance.ReserveScorpionAmmo;
+        }
+        else
+        {
+            _currentAmmo = _maxAmmo;
+        }
     }
 
     private void OnEnable()
     {
         _inputActions.Player.Enable();
     }
+
     private void OnDisable()
     {
         _inputActions.Player.Disable();
+    }
+
+    public int CurrentAmmo()
+    {
+        return _currentAmmo;
+    }
+
+    public int ReserveAmmo()
+    {
+        return _extraAmmo;
     }
 
     public void FireWeapon()
@@ -66,6 +87,7 @@ public class Scorpion : MonoBehaviour, IWeapon
 
         _weaponState = WeaponState.ShotCooldown;
     }
+
     public void Reload()
     {
         if (_currentAmmo != _maxAmmo)
@@ -82,7 +104,6 @@ public class Scorpion : MonoBehaviour, IWeapon
     void Start()
     {
         // this needs to be set as initialize potentially, or just set this in the variables above.
-        _currentAmmo = _maxAmmo;
     }
 
     public void UpdateScorpion()
@@ -94,7 +115,9 @@ public class Scorpion : MonoBehaviour, IWeapon
                 _weaponState = WeaponState.ReadyToFire;
                 return;
             }
+
             _elapsedTimeReloading += Time.deltaTime;
+
             if (_elapsedTimeReloading > _timeToReloadMagazine + FearManager.Instance.RevolverReloadOffset()
                 && _currentAmmo < _maxAmmo)
             {
@@ -125,9 +148,9 @@ public class Scorpion : MonoBehaviour, IWeapon
                 _weaponState = WeaponState.ReadyToFire;
                 _elapsedTimeCoolingDownShot = 0.0f;
             }
-
         }
     }
+
     public string CurrentAmmunition()
     {
         return _currentAmmo + " / " + _extraAmmo;
