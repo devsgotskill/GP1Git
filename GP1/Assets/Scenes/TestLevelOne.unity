@@ -3463,7 +3463,7 @@ MonoBehaviour:
   States:
   - {fileID: 357004234}
   - {fileID: 79506474}
-  CurrentState: {fileID: 0}
+  CurrentState: {fileID: 357004234}
 --- !u!4 &1294284771
 Transform:
   m_ObjectHideFlags: 0
