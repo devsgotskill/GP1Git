@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayingState : State
 {
     private PlayerInputActions _inputActions;
+    [SerializeField] private Door door;
 
     private void Awake()
     {
@@ -57,6 +58,8 @@ public class PlayingState : State
             Debug.Log("Pausing game");
             GameManager.Instance.SwitchState<PauseState>();
         }
+
+        door.MoveDoor();
 
         // Player, enemies, etc will be updated through here later on,
         // along with the input necessary to change to other states such

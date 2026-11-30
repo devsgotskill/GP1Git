@@ -12,9 +12,9 @@ public class Door : MonoBehaviour
     [SerializeField] protected float new_pos;
 
     //Playing state function
-    public void MoveDoor(float newpos)
+    public void MoveDoor()
     {
-        Vector3 move_pos = new Vector3(door.transform.position.x, newpos, door.transform.position.z);
+        Vector3 move_pos = new Vector3(door.transform.position.x, new_pos, door.transform.position.z);
 
         door.transform.position = Vector3.MoveTowards(door.transform.position, move_pos, move_speed * Time.deltaTime);
 
@@ -24,7 +24,7 @@ public class Door : MonoBehaviour
     {
         if (collision.gameObject.layer == 6 && keycard.GetComponent<KeyCard>().keycard_acquired == true)
         {
-            MoveDoor(new_pos);
+            MoveDoor();
         }
     }
 }
