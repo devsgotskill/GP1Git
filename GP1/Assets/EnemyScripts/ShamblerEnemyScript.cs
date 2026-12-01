@@ -115,18 +115,13 @@ public class ShamblerEnemy : EnemyBase
             Debug.Log("Entering Hurt State");
             current_state = enemy_states.hurt_state;
         }
-        
-    }
-
-    public void Update() // THIS NEEDS TO GET FIXED, BUT HALLELUJAH IT WORKY FOR NOW
-    {
-        // MORE ANIMATION STUFF TO BE MOVED, GRAHHHH
-        sprite_animation.SetFloat("sprite_rotation", angle_to_player.last_index);
-        //GRAHHHHH
     }
 
     public override void UpdateEnemy()
     {
+        // MORE ANIMATION STUFF TO BE MOVED, GRAHHHH
+        sprite_animation.SetFloat("sprite_rotation", angle_to_player.last_index);
+        //GRAHHHHH
         // Any animations we call will have the correct index associated with them
         switch (current_state)
         {
