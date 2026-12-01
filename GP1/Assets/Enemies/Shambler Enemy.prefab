@@ -142,8 +142,8 @@ MonoBehaviour:
   in_range_to_attack_volume: {fileID: 5053665551654262982}
   hit_box: {fileID: 4582284244863839456}
   chase_time: 10
-  attack_time: 2
-  hurt_time: 1
+  attack_time: 0.5
+  hurt_time: 0.5
 --- !u!136 &3823355850008653037
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -179,6 +179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8adc49a309173524280d3ab5d7bfc611, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AngleSpriteToPlayer
+  last_index: 0
 --- !u!1 &2414729170722767523
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
@@ -11,12 +12,14 @@ public class ShamblerEnemy : EnemyBase
     [SerializeField] protected DetectionVolume in_range_to_attack_volume;
     [SerializeField] protected EnemyHitBox hit_box;
     [SerializeField] protected float chase_time = 5;
-    [SerializeField] protected float attack_time = 2;
-    [SerializeField] protected float hurt_time = 1;
+    [SerializeField] protected float attack_time = 0.5f;
+    [SerializeField] protected float hurt_time = 0.5f;
 
     // THIS CODE WILL HAVE TO GET MOVED TO ENTITY BASE, BUT FOR TESTING PURPOSES I AM PLACING IT HERE
     private Animator sprite_animation;
     private AngleSpriteToPlayer angle_to_player;
+    [SerializeField] protected float death_anim_time = 1;
+    private bool is_dead = false;
     //GRAHHH
 
     private void Awake()
@@ -32,6 +35,7 @@ public class ShamblerEnemy : EnemyBase
 
     public void IdleBehavior()
     {
+        sprite_animation.Play("imp_idle");
         if (player_detection_volume.is_detecting) // switch to chase
         {
             agent_reference.isStopped = false;
@@ -44,6 +48,7 @@ public class ShamblerEnemy : EnemyBase
         {
             countdown_timer = attack_time;
             Debug.Log("Entering Attack State");
+            //sprite_animation.Play("imp_attack");
             current_state = enemy_states.attack_state;
         }
     }
@@ -51,13 +56,13 @@ public class ShamblerEnemy : EnemyBase
     public void ChaseBehavior()
     {
         OrientTowardsPlayer();
+        sprite_animation.Play("imp_idle");
         agent_reference.destination = player_transform_reference.position;
         agent_reference.speed = movement_speed;
 
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0) // switch to idle
         {
-
             agent_reference.isStopped = true;
             player_detection_volume.is_detecting = false;
             countdown_timer = chase_time;
@@ -69,12 +74,14 @@ public class ShamblerEnemy : EnemyBase
         {
             countdown_timer = attack_time;
             Debug.Log("Entering Attack State");
+            //sprite_animation.Play("imp_attack");
             current_state = enemy_states.attack_state;
         }
     }
 
     public void AttackBehavior()
     { // perchance add a way to speed up the enemy while its attacking needs to get added
+        sprite_animation.Play("imp_attack");
         agent_reference.destination = in_range_to_attack_volume.point_of_collision;
         countdown_timer -= Time.deltaTime;
         hit_box.enabled = true;
@@ -85,12 +92,14 @@ public class ShamblerEnemy : EnemyBase
             hit_box.enabled = false;
             countdown_timer = chase_time;
             Debug.Log("Entering Chase State");
+            //sprite_animation.Play("imp_idle");
             current_state = enemy_states.chase_state;
         }
     }
 
     public void HurtBehavior()
     {
+        sprite_animation.Play("imp_hurt");
         agent_reference.isStopped = true;
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0) // switch to chase
@@ -102,8 +111,25 @@ public class ShamblerEnemy : EnemyBase
         }
     }
 
+    public void DeathBehavior()
+    {
+        sprite_animation.Play("imp_death");
+        countdown_timer -= Time.deltaTime;
+        if (countdown_timer <= 0)
+        {
+            is_dead = true;
+        }
+    }
+
     public override void TakeDamage(int damage)
     {
+        if (health <= 0)
+        {
+            agent_reference.isStopped = true;
+            countdown_timer = death_anim_time;
+            current_state = enemy_states.death_state;
+        }
+
         if (current_state != enemy_states.hurt_state)
         { // ensures that you can't spam fire to kill the enemy while it's already being hurt
             base.TakeDamage(damage);
@@ -115,6 +141,11 @@ public class ShamblerEnemy : EnemyBase
             Debug.Log("Entering Hurt State");
             current_state = enemy_states.hurt_state;
         }
+    }
+
+    public override bool IsDead()
+    {
+        return is_dead;
     }
 
     public override void UpdateEnemy()
@@ -137,7 +168,9 @@ public class ShamblerEnemy : EnemyBase
             case (enemy_states.hurt_state):
                 HurtBehavior();
                 break;
+            case (enemy_states.death_state):
+                DeathBehavior();
+                break;
         }
-        //CheckDeath();
     }
 }

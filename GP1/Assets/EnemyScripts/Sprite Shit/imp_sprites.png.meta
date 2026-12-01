@@ -1294,7 +1294,7 @@ TextureImporter:
         x: 221
         y: 0
         width: 57
-        height: 44
+        height: 61
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1316,7 +1316,7 @@ TextureImporter:
         x: 281
         y: 0
         width: 57
-        height: 34
+        height: 61
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1336,9 +1336,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 341
-        y: 1
+        y: 0
         width: 56
-        height: 31
+        height: 61
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1358,9 +1358,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 400
-        y: 1
+        y: 0
         width: 56
-        height: 18
+        height: 61
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

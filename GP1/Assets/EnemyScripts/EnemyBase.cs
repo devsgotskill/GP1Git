@@ -10,7 +10,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
     [SerializeField] protected NavMeshAgent agent_reference;
     [SerializeField] protected Transform player_transform_reference;
     [SerializeField] protected float movement_speed;
-    [SerializeField] private int health;
+    [SerializeField] protected int health;
     [SerializeField] protected int attack_damage;
     [SerializeField] private float inflict_fear;
 
@@ -21,6 +21,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
         attack_state = 2,
         hurt_state = 3,
         wander_state = 4,
+        death_state = 5,
     }
 
     protected enemy_states current_state = enemy_states.idle_state;
@@ -90,7 +91,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
     public virtual void UpdateEnemy() { }
 
-    public bool IsDead()
+    public virtual bool IsDead()
     {
         if (health <= 0)
         {

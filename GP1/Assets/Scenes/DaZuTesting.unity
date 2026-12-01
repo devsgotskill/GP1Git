@@ -250,7 +250,7 @@ MonoBehaviour:
   _maxExtraAmmo: 24
   _timeToReloadBullet: 1
   _shotCooldownLength: 1.2
-  _shotDamage: 10
+  _shotDamage: 3
 --- !u!1 &123054047
 GameObject:
   m_ObjectHideFlags: 0
@@ -1200,7 +1200,7 @@ MonoBehaviour:
   _maxExtraAmmo: 120
   _timeToReloadMagazine: 3
   _shotCooldownLength: 0.07
-  _shotDamage: 15
+  _shotDamage: 5
 --- !u!1 &598658917
 GameObject:
   m_ObjectHideFlags: 0
@@ -1552,6 +1552,10 @@ PrefabInstance:
     - target: {fileID: 1642873329169719966, guid: 8f0696c88adb4e540a5ddc41a244b20c, type: 3}
       propertyPath: m_Name
       value: Shambler Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4608909390445429237, guid: 8f0696c88adb4e540a5ddc41a244b20c, type: 3}
+      propertyPath: attack_time
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4608909390445429237, guid: 8f0696c88adb4e540a5ddc41a244b20c, type: 3}
       propertyPath: player_transform_reference
@@ -2079,6 +2083,7 @@ MonoBehaviour:
   _fearReductionSpeedMultiplier: 25
   _fearIncreaseSpeedMultiplier: 25
   _lightSource: {fileID: 1029286426}
+  _lightWaverCooldown: 0.2
 --- !u!108 &1029286426
 Light:
   m_ObjectHideFlags: 0
