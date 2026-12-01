@@ -153,8 +153,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EndLevelTrigger
   door: {fileID: 534445520}
   triggerbox: {fileID: 250578004}
-  timer: 1
-  new_pos: 0
+  timer: 0
+  new_pos: 0.1
 --- !u!65 &250578006
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -707,6 +707,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 804437782}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &826316285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 826316287}
+  - component: {fileID: 826316286}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &826316286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 826316285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf942af584d27aa489c519065683c0cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scorpion
+  _extraAmmo: 0
+  _maxExtraAmmo: 0
+  _timeToReloadMagazine: 3
+  _shotCooldownLength: 0.07
+  _shotDamage: 5
+--- !u!4 &826316287
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 826316285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.64474, y: -5.44, z: 2.88042}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &844603716
 GameObject:
   m_ObjectHideFlags: 0
@@ -875,6 +924,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 57064879105250914, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
+      propertyPath: _scorpion
+      value: 
+      objectReference: {fileID: 826316286}
     - target: {fileID: 1064725440948149449, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.1796381
@@ -956,8 +1009,10 @@ MonoBehaviour:
   _crosshair: {fileID: 5998070427473031345, guid: 4f9d0ee134527ec4f9c787fd518beb5e, type: 3}
   _fearLevel: 0.5
   _fearAccuracyModifier: 2
-  _recoilUpTime: 0
-  _recoilDownTime: 0
+  _recoilUpTimeRevovler: 0
+  _recoilDownTimeRevovler: 0
+  _recoilUpTimeScorpion: 0
+  _recoilDownTimeScorpion: 0
   _reloadIncreaseMultiplier: 0
   _randomOffsetFloat: 0
   _offsetDirectionCooldown: 0.25
@@ -1231,6 +1286,56 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1474828576
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1474828578}
+  - component: {fileID: 1474828577}
+  m_Layer: 0
+  m_Name: GameDataManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1474828577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474828576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8fb0a218a6acca4890a6056b935ad25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameDataManager
+  Health: 1111
+  CurrentAmmo: 0
+  ReserveAmmo: 0
+  CurrentScorpionAmmo: 0
+  ReserveScorpionAmmo: 0
+  HasScorpion: 0
+--- !u!4 &1474828578
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474828576}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.75527, y: 0, z: 4.22086}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1530253549 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 57064879105250914, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
@@ -1361,6 +1466,7 @@ SceneRoots:
   - {fileID: 762625687}
   - {fileID: 804437782}
   - {fileID: 1081543354}
+  - {fileID: 1474828578}
   - {fileID: 1440958753}
   - {fileID: 844603720}
   - {fileID: 1318695481}
@@ -1369,3 +1475,4 @@ SceneRoots:
   - {fileID: 611762864}
   - {fileID: 1777632126}
   - {fileID: 1001298175}
+  - {fileID: 826316287}

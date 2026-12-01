@@ -6,8 +6,8 @@ public class Door : MonoBehaviour
     [SerializeField] private GameObject door;
     [SerializeField] private KeyCard keycard;
 
-    [HideInInspector] public float move_speed = 1;
-    [HideInInspector] public bool door_touched = false;
+     public float move_speed = 1;
+     public bool door_touched = false;
 
     [Header("Modify")]
     [SerializeField] private float new_pos;
@@ -31,4 +31,5 @@ public class Door : MonoBehaviour
             door_touched = true;
         }
     }
+
 }
