@@ -1,20 +1,19 @@
 using UnityEngine;
-
+// Script added by Damian Zuniga, MASSIVE credit to @SpawnCampGames on YouTube for the logic!
 public class AngleSpriteToPlayer : MonoBehaviour
 {
     private Transform player_transform;
     private Vector3 target_position;
     private Vector3 target_direction;
     private float angle;
-    private int last_index;
+    public int last_index;
 
-    // Temp variables:
-    public SpriteRenderer sprite_renderer;
-    public Sprite[] sprites;
+    private SpriteRenderer sprite_renderer;
 
     private void Awake()
     {
         player_transform = GameObject.FindWithTag("Player").transform;
+        sprite_renderer = GetComponentInChildren<SpriteRenderer>();
     }
 
     private void Update()
@@ -32,12 +31,11 @@ public class AngleSpriteToPlayer : MonoBehaviour
         {
             temp_scale.x *= -1f;
         }
-        sprite_renderer.transform.localScale = temp_scale;
 
         last_index = GetIndex(angle);
 
         //Sprite stuff
-        sprite_renderer.sprite = sprites[last_index];
+        sprite_renderer.transform.localScale = temp_scale;
     }
 
     private int GetIndex(float angle)

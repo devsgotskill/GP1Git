@@ -179,16 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8adc49a309173524280d3ab5d7bfc611, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AngleSpriteToPlayer
-  sprite_renderer: {fileID: 9174272389547856682}
-  sprites:
-  - {fileID: 1155758701206092868, guid: d00cbcd19fa709c4a97e40e51d784c76, type: 3}
-  - {fileID: 1334404084, guid: d00cbcd19fa709c4a97e40e51d784c76, type: 3}
-  - {fileID: -94663008, guid: d00cbcd19fa709c4a97e40e51d784c76, type: 3}
-  - {fileID: -469872854, guid: d00cbcd19fa709c4a97e40e51d784c76, type: 3}
-  - {fileID: -1313646073, guid: d00cbcd19fa709c4a97e40e51d784c76, type: 3}
-  - {fileID: -469872854, guid: d00cbcd19fa709c4a97e40e51d784c76, type: 3}
-  - {fileID: -94663008, guid: d00cbcd19fa709c4a97e40e51d784c76, type: 3}
-  - {fileID: 1334404084, guid: d00cbcd19fa709c4a97e40e51d784c76, type: 3}
 --- !u!1 &2414729170722767523
 GameObject:
   m_ObjectHideFlags: 0
@@ -200,6 +190,7 @@ GameObject:
   - component: {fileID: 3049170774459308789}
   - component: {fileID: 9174272389547856682}
   - component: {fileID: 1717002387287775355}
+  - component: {fileID: 5424418382282100688}
   m_Layer: 0
   m_Name: Sprite
   m_TagString: Untagged
@@ -293,6 +284,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e846e7dbec01bb44830de0e9a7c28a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpriteLook
+--- !u!95 &5424418382282100688
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2414729170722767523}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 005fbccd8ea34ee42bf148eb75aaaf06, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4988590811234847746
 GameObject:
   m_ObjectHideFlags: 0

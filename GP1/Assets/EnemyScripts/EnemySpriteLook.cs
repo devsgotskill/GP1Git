@@ -1,5 +1,5 @@
 using UnityEngine;
-
+// Script added by Damian Zuniga, MASSIVE credit to @SpawnCampGames on YouTube for the logic!
 public class EnemySpriteLook : MonoBehaviour
 {
     private Transform target_to_look_at;

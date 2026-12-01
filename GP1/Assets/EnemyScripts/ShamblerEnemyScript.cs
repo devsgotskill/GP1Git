@@ -14,14 +14,21 @@ public class ShamblerEnemy : EnemyBase
     [SerializeField] protected float attack_time = 2;
     [SerializeField] protected float hurt_time = 1;
 
+    // THIS CODE WILL HAVE TO GET MOVED TO ENTITY BASE, BUT FOR TESTING PURPOSES I AM PLACING IT HERE
+    private Animator sprite_animation;
+    private AngleSpriteToPlayer angle_to_player;
+    //GRAHHH
 
     private void Awake()
     {
         hit_box.enabled = false;
         hit_box.GetComponent<EnemyHitBox>().Initialise(attack_damage);
+
+        // ONCE AGAIN, THIS'LL APPLY TO EVERY ENEMY EVENTUALLY, JUST TESTING HERE FOR NOW
+        sprite_animation = GetComponentInChildren<Animator>();
+        angle_to_player = GetComponent<AngleSpriteToPlayer>();
+        // GRAHHHHHHH
     }
-
-
 
     public void IdleBehavior()
     {
@@ -111,8 +118,16 @@ public class ShamblerEnemy : EnemyBase
         
     }
 
+    public void Update() // THIS NEEDS TO GET FIXED, BUT HALLELUJAH IT WORKY FOR NOW
+    {
+        // MORE ANIMATION STUFF TO BE MOVED, GRAHHHH
+        sprite_animation.SetFloat("sprite_rotation", angle_to_player.last_index);
+        //GRAHHHHH
+    }
+
     public override void UpdateEnemy()
     {
+        // Any animations we call will have the correct index associated with them
         switch (current_state)
         {
             case (enemy_states.idle_state):
