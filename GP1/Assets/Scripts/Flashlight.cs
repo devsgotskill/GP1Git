@@ -11,6 +11,10 @@ public class Flashlight : MonoBehaviour
     [SerializeField] private float _fearIncreaseSpeedMultiplier = 25.0f;
 
     [SerializeField] private Light _lightSource;
+    [SerializeField] private float _lightWaverCooldown = 0.2f;
+    private float _lightWaverDelta;
+    private float _lastLightValue, _nextLightValue;
+
 
     private FlashlightActive _lightSourceActive;
     private enum FlashlightActive
@@ -37,6 +41,9 @@ public class Flashlight : MonoBehaviour
 
     void Start()
     {
+        _nextLightValue = 0.0f;
+        _lastLightValue = 0.0f;
+
         _currentBatteryLife = _maxBatteryLife;
         _lightSourceActive = FlashlightActive.Off;
         _lightSource.enabled = false;
@@ -57,6 +64,20 @@ public class Flashlight : MonoBehaviour
             {
                 _currentBatteryLife -= _batteryDrainSpeed * Time.deltaTime;
                 FearManager.Instance.DecreaseFearOverTime(_fearReductionSpeedMultiplier);
+                _lightWaverDelta += Time.deltaTime;
+                if (_currentBatteryLife < 0.25f)
+                {
+                    _lightSource.intensity = Mathf.Lerp(_lastLightValue, _nextLightValue,
+                                                        _lightWaverDelta / _lightWaverCooldown);
+                    if (_lightWaverDelta >= _lightWaverCooldown)
+                    {
+                        _lastLightValue = _nextLightValue;
+                        _nextLightValue = Random.Range(5f, 20f);
+
+
+                        _lightWaverDelta = 0;
+                    }
+                }
             }
             else
             {
