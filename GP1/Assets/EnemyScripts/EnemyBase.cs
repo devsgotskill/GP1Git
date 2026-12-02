@@ -39,6 +39,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
     public void EnableEnemyNavMeshAgent()
     {
         agent_reference.isStopped = false;
+        agent_reference.velocity = Vector3.zero; // SHOULD BE A HOTFIX FOR THE ROLLERBLADES GRAHHHB - DZ
     }
 
     public void DisableEnemyNavMeshAgent()

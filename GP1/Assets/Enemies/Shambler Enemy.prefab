@@ -144,6 +144,7 @@ MonoBehaviour:
   chase_time: 10
   attack_time: 0.5
   hurt_time: 0.5
+  death_anim_time: 1
 --- !u!136 &3823355850008653037
 CapsuleCollider:
   m_ObjectHideFlags: 0
