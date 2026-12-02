@@ -40,6 +40,12 @@ public class Player : MonoBehaviour, IDamageable
             if (GameDataManager.Instance.HasSavedData())
             {
                 _health = GameDataManager.Instance.Health;
+
+                _revolver.SetCurrentAmmo(GameDataManager.Instance.CurrentAmmo);
+                _revolver.SetCurrentAmmo(GameDataManager.Instance.ReserveAmmo);
+
+                _scorpion.SetCurrentAmmo(GameDataManager.Instance.CurrentScorpionAmmo);
+                _scorpion.SetCurrentAmmo(GameDataManager.Instance.ReserveScorpionAmmo);
             }
         }
 

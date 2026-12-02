@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -8,6 +9,7 @@ public class EndLevelTrigger : MonoBehaviour
     [SerializeField] private GameObject triggerbox;
     [SerializeField] private float timer;
     [SerializeField] private float new_pos;
+    [SerializeField] private Player player;
 
     public void MoveDoorDown()
     {
@@ -31,6 +33,9 @@ public class EndLevelTrigger : MonoBehaviour
     {
         timer -= Time.deltaTime;
 
-        if (timer <= 0) { SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1); }
+        if (timer <= 0) { 
+            player.SavePlayerData();
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1); 
+        }
     }
 }

@@ -32,9 +32,19 @@ public class Revolver : MonoBehaviour, IWeapon
         return _currentAmmo;
     }
 
+    public void SetCurrentAmmo(int currentAmmo)
+    {
+        _currentAmmo = currentAmmo;
+    }
+
     public int ReserveAmmo()
     {
         return _extraAmmo;
+    }
+
+    public void SetReserveAmmo(int reserveAmmo)
+    {
+        _extraAmmo = reserveAmmo;
     }
 
     private void Awake()
