@@ -5052,11 +5052,11 @@ PrefabInstance:
     - target: {fileID: 57064879105250914, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
       propertyPath: _vignette
       value: 
-      objectReference: {fileID: 941832206}
+      objectReference: {fileID: 0}
     - target: {fileID: 57064879105250914, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
       propertyPath: _vignetteVolume
       value: 
-      objectReference: {fileID: 941832206}
+      objectReference: {fileID: 0}
     - target: {fileID: 1064725440948149449, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.92626
@@ -5115,10 +5115,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 5107506447404552752, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 941832208}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
 --- !u!1001 &725516077
@@ -7010,55 +7007,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bf7273f64863aef47a2932a9fc724f0e, type: 3}
   m_PrefabInstance: {fileID: 937424941}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &941832206
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 941832208}
-  - component: {fileID: 941832207}
-  m_Layer: 0
-  m_Name: PostProcessing
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &941832207
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 941832206}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
-  m_IsGlobal: 1
-  priority: 0
-  blendDistance: 0
-  weight: 1
-  sharedProfile: {fileID: 11400000, guid: 35dd5217f37afc04f8ae8570c14aa3c1, type: 2}
---- !u!4 &941832208
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 941832206}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.025366427, z: -0, w: -0.99967825}
-  m_LocalPosition: {x: -0.45120874, y: -0.20439994, z: -0.05326438}
-  m_LocalScale: {x: 1.0793896, y: 1.080182, z: 1.0001898}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1286686747}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1001 &942725453
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9308,11 +9256,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.022, y: 0.044000003, z: 0.022000004}
   m_Center: {x: 0, y: 0.0000011101365, z: -8.4844024e-14}
---- !u!4 &1286686747 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5107506447404552752, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
-  m_PrefabInstance: {fileID: 716287844}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1321373231
 PrefabInstance:
   m_ObjectHideFlags: 0
