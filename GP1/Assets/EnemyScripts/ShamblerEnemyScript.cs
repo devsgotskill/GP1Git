@@ -14,28 +14,16 @@ public class ShamblerEnemy : EnemyBase
     [SerializeField] protected float chase_time = 10;
     [SerializeField] protected float attack_time = 0.5f;
     [SerializeField] protected float hurt_time = 0.5f;
-
-    // THIS CODE WILL HAVE TO GET MOVED TO ENTITY BASE, BUT FOR TESTING PURPOSES I AM PLACING IT HERE
-    private Animator sprite_animation;
-    private AngleSpriteToPlayer angle_to_player;
     [SerializeField] protected float death_anim_time = 1;
-    private bool is_dead = false;
-    //GRAHHH
 
     private void Awake()
     {
         hit_box.enabled = false;
-        hit_box.GetComponent<EnemyHitBox>().Initialise(attack_damage);
-
-        // ONCE AGAIN, THIS'LL APPLY TO EVERY ENEMY EVENTUALLY, JUST TESTING HERE FOR NOW
-        sprite_animation = GetComponentInChildren<Animator>();
-        angle_to_player = GetComponent<AngleSpriteToPlayer>();
-        // GRAHHHHHHH
     }
 
     public void IdleBehavior()
     {
-        sprite_animation.Play("imp_idle");
+        agent_reference.isStopped = true;
         if (player_detection_volume.is_detecting) // switch to chase
         {
             agent_reference.isStopped = false;
@@ -55,14 +43,12 @@ public class ShamblerEnemy : EnemyBase
     public void ChaseBehavior()
     {
         OrientTowardsPlayer();
-        sprite_animation.Play("imp_walk");
         agent_reference.destination = player_transform_reference.position;
         agent_reference.speed = movement_speed;
 
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0) // switch to idle
         {
-            agent_reference.isStopped = true;
             player_detection_volume.is_detecting = false;
             countdown_timer = chase_time;
             Debug.Log("Entering Idle State");
@@ -78,9 +64,9 @@ public class ShamblerEnemy : EnemyBase
     }
 
     public void AttackBehavior()
-    { // perchance add a way to speed up the enemy while its attacking needs to get added
-        sprite_animation.Play("imp_attack");
+    {
         agent_reference.destination = in_range_to_attack_volume.point_of_collision;
+        agent_reference.speed = movement_speed * 2;
         countdown_timer -= Time.deltaTime;
         hit_box.enabled = true;
 
@@ -96,7 +82,6 @@ public class ShamblerEnemy : EnemyBase
 
     public void HurtBehavior()
     {
-        sprite_animation.Play("imp_hurt");
         agent_reference.isStopped = true;
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0) // switch to chase
@@ -112,7 +97,6 @@ public class ShamblerEnemy : EnemyBase
     {
         agent_reference.velocity = Vector3.zero;
         agent_reference.isStopped = true;
-        sprite_animation.Play("imp_death");
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0)
         {
@@ -142,32 +126,29 @@ public class ShamblerEnemy : EnemyBase
         }
     }
 
-    public override bool IsDead()
-    {
-        return is_dead;
-    }
-
     public override void UpdateEnemy()
     {
-        // MORE ANIMATION STUFF TO BE MOVED, GRAHHHH
-        sprite_animation.SetFloat("sprite_rotation", angle_to_player.last_index);
-        //GRAHHHHH
-        // Any animations we call will have the correct index associated with them
+        base.UpdateEnemy();
         switch (current_state)
         {
             case (enemy_states.idle_state):
+                sprite_animation.Play("imp_idle");
                 IdleBehavior();
                 break;
             case (enemy_states.chase_state):
+                sprite_animation.Play("imp_walk");
                 ChaseBehavior();
                 break;
             case (enemy_states.attack_state):
+                sprite_animation.Play("imp_attack");
                 AttackBehavior();
                 break;
             case (enemy_states.hurt_state):
+                sprite_animation.Play("imp_hurt");
                 HurtBehavior();
                 break;
             case (enemy_states.death_state):
+                sprite_animation.Play("imp_death");
                 DeathBehavior();
                 break;
         }

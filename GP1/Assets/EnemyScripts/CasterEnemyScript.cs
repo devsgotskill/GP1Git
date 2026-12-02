@@ -26,8 +26,10 @@ public class CasterEnemy : ShamblerEnemy
             case (enemy_states.hurt_state):
                 HurtBehavior();
                 break;
+            case (enemy_states.death_state):
+                DeathBehavior();
+                break;
         }
-        //CheckDeath();
     }
 
     public new void AttackBehavior()
@@ -44,6 +46,4 @@ public class CasterEnemy : ShamblerEnemy
             current_state = enemy_states.chase_state;
         }
     }
-
-
 }
