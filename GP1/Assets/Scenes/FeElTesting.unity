@@ -598,6 +598,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa4c9c22a34a1c746a9b682a30e9284b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayingState
+  door: {fileID: 0}
+  end_level_trigger: {fileID: 0}
   _player: {fileID: 934410213}
 --- !u!4 &312797028
 Transform:
@@ -1015,7 +1017,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b431a107e3f0e96469694c76621e75ef, type: 2}
+  - {fileID: 2100000, guid: 1ee4bfe930635184b914344e720ca696, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1056,7 +1058,7 @@ Transform:
   m_GameObject: {fileID: 620832508}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 0, z: 3.4}
+  m_LocalPosition: {x: -1.488, y: 0.589, z: 2.969}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1169,6 +1171,7 @@ MonoBehaviour:
   _fearReductionSpeedMultiplier: 25
   _fearIncreaseSpeedMultiplier: 25
   _lightSource: {fileID: 851567502}
+  _lightWaverCooldown: 0.2
 --- !u!108 &851567502
 Light:
   m_ObjectHideFlags: 0
@@ -1372,12 +1375,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 578498ea185e8b74282429383f9fa055, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  _health: 100
-  _maxHealth: 100
-  _revolverExtraAmmo: 0
-  _maxRevolverAmmo: 24
   _revolver: {fileID: 1578071441}
+  _scorpion: {fileID: 0}
   _flashlight: {fileID: 851567501}
+  _vignetteVolume: {fileID: 0}
 --- !u!114 &934410214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1648,7 +1649,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2acdaca3e983cd84f8b640a6643d44b1, type: 2}
+  - {fileID: 2100000, guid: d0d38d50a81d9a543b2f09b3744f01e5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1689,7 +1690,7 @@ Transform:
   m_GameObject: {fileID: 1093310416}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.53, y: 0, z: 1.69}
+  m_LocalPosition: {x: -1.479, y: 0.601, z: 1.845}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3050,8 +3051,10 @@ MonoBehaviour:
   _crosshair: {fileID: 1198013815}
   _fearLevel: 0
   _fearAccuracyModifier: 25
-  _recoilUpTime: 0.025
-  _recoilDownTime: 0.5
+  _recoilUpTimeRevovler: 0
+  _recoilDownTimeRevovler: 0
+  _recoilUpTimeScorpion: 0
+  _recoilDownTimeScorpion: 0
   _reloadIncreaseMultiplier: 0
   _randomOffsetFloat: 0
   _offsetDirectionCooldown: 0.25
