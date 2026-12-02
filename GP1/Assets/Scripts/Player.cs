@@ -8,14 +8,14 @@ using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour, IDamageable
 {
-    [SerializeField] private int _health;
-    [SerializeField] private int _maxHealth;
+    private int _health;
+    private int _maxHealth;
 
-    [SerializeField] private int _revolverExtraAmmo;
-    [SerializeField] private int _maxRevolverAmmo;
+    private int _revolverExtraAmmo;
+    private int _maxRevolverAmmo;
 
-    [SerializeField] private int _scorpionExtraAmmo;
-    [SerializeField] private int _maxScorpionAmmo;
+    private int _scorpionExtraAmmo;
+    private int _maxScorpionAmmo;
 
     [SerializeField] private Revolver _revolver;
     [SerializeField] private Scorpion _scorpion;
@@ -31,7 +31,13 @@ public class Player : MonoBehaviour, IDamageable
 
     private void Awake()
     {
+        _maxHealth = 100;
+        _health = _maxHealth;
+
         _inputActions = new PlayerInputActions();
+
+        _revolver.SetCurrentAmmo(12);
+        _revolver.SetCurrentAmmo(24);
 
         if (GameDataManager.Instance != null)
         {
@@ -59,10 +65,10 @@ public class Player : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        if (!GameDataManager.Instance.HasSavedData())
-        {
-            SavePlayerData();
-        }
+        //if (!GameDataManager.Instance.HasSavedData())
+        //{
+        //    SavePlayerData();
+        //}
     }
 
     private void OnEnable()
@@ -148,6 +154,9 @@ public class Player : MonoBehaviour, IDamageable
     {
         _hasScorpion = true;
         GameDataManager.Instance.UnlockScorpion();
+
+        _scorpion.SetCurrentAmmo(30);
+        _scorpion.SetCurrentAmmo(60);
 
         Debug.Log("Scorpion unlocked!");
         Debug.Log("Has Scorpion: " + _hasScorpion);
