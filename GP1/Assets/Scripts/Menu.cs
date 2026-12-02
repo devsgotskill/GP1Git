@@ -5,7 +5,7 @@ public class Menu : MonoBehaviour
 {
     public void StartButton()
     {
-        SceneManager.LoadScene("Scenes/TestLevelOne");
+        SceneManager.LoadScene("Scenes/The Levels/Level 1");
     }
     public void SettingsButton()
     {

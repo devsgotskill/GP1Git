@@ -1,6 +1,9 @@
 using System.Collections.Generic;
+using TMPro.EditorUtilities;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour, IDamageable
@@ -21,6 +24,7 @@ public class Player : MonoBehaviour, IDamageable
     [SerializeField] private IWeapon _currentWeapon;
 
     [SerializeField] private Flashlight _flashlight;
+    [SerializeField] private GameObject _vignetteVolume;
 
     private PlayerInputActions _inputActions;
     private bool _hasScorpion;
@@ -104,6 +108,13 @@ public class Player : MonoBehaviour, IDamageable
         {
             _currentWeapon.FireWeapon();
         }
+
+        if (_health > 0 && _health <= 25)
+        {
+            _vignetteVolume.SetActive(true);
+        }
+        else
+            _vignetteVolume.SetActive(false);
 
         if (_health <= 0)
         {
