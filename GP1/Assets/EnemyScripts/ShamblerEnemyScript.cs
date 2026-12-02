@@ -11,7 +11,7 @@ public class ShamblerEnemy : EnemyBase
     [SerializeField] private DetectionVolume player_detection_volume;
     [SerializeField] protected DetectionVolume in_range_to_attack_volume;
     [SerializeField] protected EnemyHitBox hit_box;
-    [SerializeField] protected float chase_time = 5;
+    [SerializeField] protected float chase_time = 10;
     [SerializeField] protected float attack_time = 0.5f;
     [SerializeField] protected float hurt_time = 0.5f;
 
@@ -48,7 +48,6 @@ public class ShamblerEnemy : EnemyBase
         {
             countdown_timer = attack_time;
             Debug.Log("Entering Attack State");
-            //sprite_animation.Play("imp_attack");
             current_state = enemy_states.attack_state;
         }
     }
@@ -56,7 +55,7 @@ public class ShamblerEnemy : EnemyBase
     public void ChaseBehavior()
     {
         OrientTowardsPlayer();
-        sprite_animation.Play("imp_idle");
+        sprite_animation.Play("imp_walk");
         agent_reference.destination = player_transform_reference.position;
         agent_reference.speed = movement_speed;
 
@@ -74,7 +73,6 @@ public class ShamblerEnemy : EnemyBase
         {
             countdown_timer = attack_time;
             Debug.Log("Entering Attack State");
-            //sprite_animation.Play("imp_attack");
             current_state = enemy_states.attack_state;
         }
     }
@@ -92,7 +90,6 @@ public class ShamblerEnemy : EnemyBase
             hit_box.enabled = false;
             countdown_timer = chase_time;
             Debug.Log("Entering Chase State");
-            //sprite_animation.Play("imp_idle");
             current_state = enemy_states.chase_state;
         }
     }
@@ -113,6 +110,8 @@ public class ShamblerEnemy : EnemyBase
 
     public void DeathBehavior()
     {
+        agent_reference.velocity = Vector3.zero;
+        agent_reference.isStopped = true;
         sprite_animation.Play("imp_death");
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0)

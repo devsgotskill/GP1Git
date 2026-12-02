@@ -8,11 +8,12 @@ using UnityEngine.UIElements;
 public class EnemyBase : MonoBehaviour, IDamageable
 {
     [SerializeField] protected NavMeshAgent agent_reference;
-    [SerializeField] protected Transform player_transform_reference;
+    [SerializeField] protected Transform player_transform_reference; // Edit this so that it is just something the enemy automatically grabs reference to in the awake function
     [SerializeField] protected float movement_speed;
     [SerializeField] protected int health;
     [SerializeField] protected int attack_damage;
     [SerializeField] private float inflict_fear;
+    private Vector3 speed_before_pause;
 
     protected enum enemy_states
     {
@@ -39,12 +40,14 @@ public class EnemyBase : MonoBehaviour, IDamageable
     public void EnableEnemyNavMeshAgent()
     {
         agent_reference.isStopped = false;
-        agent_reference.velocity = Vector3.zero; // SHOULD BE A HOTFIX FOR THE ROLLERBLADES GRAHHHB - DZ
+        agent_reference.velocity = speed_before_pause;
     }
 
     public void DisableEnemyNavMeshAgent()
     {
         agent_reference.isStopped = true;
+        speed_before_pause = agent_reference.velocity;
+        agent_reference.velocity = Vector3.zero; // SHOULD BE A HOTFIX FOR THE ROLLERBLADES GRAHHHB - DZ
     }
     //
     // END OF ROLLER SKATING CODE
