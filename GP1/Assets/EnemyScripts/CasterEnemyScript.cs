@@ -12,12 +12,15 @@ public class CasterEnemy : ShamblerEnemy
     }
     public override void UpdateEnemy()
     {
+        SpriteUpdate();
         switch (current_state)
         {
             case (enemy_states.idle_state):
+                sprite_animation.Play("cultist_idle");
                 IdleBehavior();
                 break;
             case (enemy_states.chase_state):
+                sprite_animation.Play("cultist_walk");
                 ChaseBehavior();
                 break;
             case (enemy_states.attack_state):
@@ -34,7 +37,8 @@ public class CasterEnemy : ShamblerEnemy
 
     public new void AttackBehavior()
     {
-        agent_reference.velocity = new Vector3(0, 0, 0);
+        OrientTowardsPlayer();
+        agent_reference.velocity = Vector3.zero;
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0)
         {

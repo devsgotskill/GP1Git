@@ -97,7 +97,9 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
     // Add a detect knockback function that log's the player's position at the time of attack and applies that to the enemy...perchance
 
-    public virtual void UpdateEnemy()
+    public virtual void UpdateEnemy() {}
+
+    protected void SpriteUpdate()
     {
         sprite_animation.SetFloat("sprite_rotation", angle_to_player.last_index);
     }

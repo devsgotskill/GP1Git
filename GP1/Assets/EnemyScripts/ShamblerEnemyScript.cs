@@ -128,7 +128,7 @@ public class ShamblerEnemy : EnemyBase
 
     public override void UpdateEnemy()
     {
-        base.UpdateEnemy();
+        SpriteUpdate();
         switch (current_state)
         {
             case (enemy_states.idle_state):
