@@ -8,12 +8,12 @@ using UnityEngine.UIElements;
 public class EnemyBase : MonoBehaviour, IDamageable
 {
     [SerializeField] protected NavMeshAgent agent_reference;
-    [SerializeField] protected Transform player_transform_reference; // Edit this so that it is just something the enemy automatically grabs reference to in the awake function
     [SerializeField] protected float movement_speed;
     [SerializeField] protected int health;
     [SerializeField] protected int attack_damage;
     [SerializeField] private float inflict_fear;
     private Vector3 speed_before_pause;
+    protected Transform player_transform_reference;
 
     protected enum enemy_states
     {
@@ -26,17 +26,24 @@ public class EnemyBase : MonoBehaviour, IDamageable
     }
 
     protected enemy_states current_state = enemy_states.idle_state;
+    protected Animator sprite_animation;
+    protected AngleSpriteToPlayer angle_to_player;
     protected float countdown_timer;
+    protected bool is_dead = false;
 
-    // Pierre - Code for adding enemies to the GameManager so they can be updated only within the PlayinState
+    private void Start()
+    {
+        player_transform_reference = GameObject.FindWithTag("Player").transform;
+        sprite_animation = GetComponentInChildren<Animator>();
+        angle_to_player = GetComponent<AngleSpriteToPlayer>();
+    }
 
+    // Pierre - Code for adding enemies to the GameManager so they can be updated only within the PlayingState
     private void OnEnable()
     {
         Register();
     }
-    
-    // Pierre - DAMIAN IF U CAN GET THEM OFF THE ROLLER SKATES THAT WOULD BE TIGHT THANKS
-    //
+
     public void EnableEnemyNavMeshAgent()
     {
         agent_reference.isStopped = false;
@@ -47,10 +54,8 @@ public class EnemyBase : MonoBehaviour, IDamageable
     {
         agent_reference.isStopped = true;
         speed_before_pause = agent_reference.velocity;
-        agent_reference.velocity = Vector3.zero; // SHOULD BE A HOTFIX FOR THE ROLLERBLADES GRAHHHB - DZ
+        agent_reference.velocity = Vector3.zero;
     }
-    //
-    // END OF ROLLER SKATING CODE
 
     private IEnumerator RetryRegistration()
     {
@@ -70,8 +75,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
             StartCoroutine(RetryRegistration());
         }
     }
-
-    // End of self registration code
+    // End of Registration Code
 
     public virtual void TakeDamage(int damage)
     {
@@ -93,14 +97,13 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
     // Add a detect knockback function that log's the player's position at the time of attack and applies that to the enemy...perchance
 
-    public virtual void UpdateEnemy() { }
+    public virtual void UpdateEnemy()
+    {
+        sprite_animation.SetFloat("sprite_rotation", angle_to_player.last_index);
+    }
 
     public virtual bool IsDead()
     {
-        if (health <= 0)
-        {
-            return true;
-        }
-        return false;
+        return is_dead;
     }
 }
