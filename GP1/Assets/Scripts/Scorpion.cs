@@ -15,7 +15,7 @@ public class Scorpion : MonoBehaviour, IWeapon
     [SerializeField] private float _timeToReloadMagazine = 3.0f;
     [SerializeField] private float _shotCooldownLength = 0.07f;
     [SerializeField] private int _shotDamage = 5;
-    [SerializeField] private Animator _skAnimation;
+    //[SerializeField] private Animator _skAnimation;
     private float _elapsedTimeReloading = 0.0f;
     private float _elapsedTimeCoolingDownShot = 0.0f;
     private WeaponState _weaponState = WeaponState.ReadyToFire;
@@ -55,7 +55,7 @@ public class Scorpion : MonoBehaviour, IWeapon
     void Start()
     {
         // this needs to be set as initialize potentially, or just set this in the variables above.
-        _skAnimation = GetComponent<Animator>();
+        //_skAnimation = GetComponent<Animator>();
     }
 
     public int CurrentAmmo()
@@ -84,7 +84,7 @@ public class Scorpion : MonoBehaviour, IWeapon
         if (!(_weaponState == WeaponState.ReadyToFire) || _currentAmmo == 0)
             return;
 
-        _skAnimation.SetTrigger("Skboom");
+        //_skAnimation.SetTrigger("Skboom");
 
         FearManager.Instance.TriggerScorpionRecoil();
 
@@ -105,7 +105,7 @@ public class Scorpion : MonoBehaviour, IWeapon
 
         _currentAmmo--;
 
-        _skAnimation.SetTrigger("Skidle");
+        //_skAnimation.SetTrigger("Skidle");
 
         _weaponState = WeaponState.ShotCooldown;
     }

@@ -16,7 +16,7 @@ public class Revolver : MonoBehaviour, IWeapon
     [SerializeField] private float _timeToReloadBullet = 1.0f;
     [SerializeField] private float _shotCooldownLength = 1.2f;
     [SerializeField] private int _shotDamage = 10;
-    [SerializeField] private Animator _gunAnimation;
+    //[SerializeField] private Animator _gunAnimation;
 
     private float _elapsedTimeReloading = 0.0f;
     private float _elapsedTimeCoolingDownShot = 0.0f;
@@ -31,7 +31,7 @@ public class Revolver : MonoBehaviour, IWeapon
     {
         // this needs to be set as initialize potentially, or just set this in the variables above.
         _currentAmmo = _maxAmmo;
-        _gunAnimation = GetComponent<Animator>();
+        //_gunAnimation = GetComponent<Animator>();
     }
 
     public int CurrentAmmo()
@@ -72,7 +72,7 @@ public class Revolver : MonoBehaviour, IWeapon
         if (_weaponState != WeaponState.ReadyToFire || _currentAmmo == 0)
             return;
 
-        _gunAnimation.SetTrigger("boom");
+        //_gunAnimation.SetTrigger("boom");
 
         FearManager.Instance.TriggerRevolverRecoil();
 
@@ -81,7 +81,7 @@ public class Revolver : MonoBehaviour, IWeapon
         Vector2 screenPosition = RectTransformUtility.WorldToScreenPoint(null, crosshairRect.position);
 
         Ray ray = Camera.main.ScreenPointToRay(screenPosition);
-
+        
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
             currentDamageable = hit.transform.gameObject.GetComponent<IDamageable>();
@@ -92,7 +92,7 @@ public class Revolver : MonoBehaviour, IWeapon
 
         _currentAmmo--;
 
-        _gunAnimation.SetTrigger("idle");
+        //_gunAnimation.SetTrigger("idle");
 
         _weaponState = WeaponState.ShotCooldown;
     }
