@@ -74,7 +74,6 @@ public class PlayingState : State
             GameManager.Instance.SwitchState<PauseState>();
         }
 
-
         door.MoveDoorDown();
         end_level_trigger.MoveDoorUP();
 
