@@ -133,15 +133,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CasterEnemy
   agent_reference: {fileID: 1060573574515331957}
   movement_speed: 5
-  health: 10
+  health: 20
   attack_damage: 2
   inflict_fear: 0
   player_detection_volume: {fileID: 2877707674992578277}
   in_range_to_attack_volume: {fileID: 8507886240684844364}
   hit_box: {fileID: 0}
   chase_time: 10
-  attack_time: 2
-  hurt_time: 1
+  attack_time: 0.5
+  hurt_time: 0.5
   death_anim_time: 1
   cast_projectile_prefab: {fileID: 8218449298549665676, guid: 4f4409c67e3314a4bac24a2311095d6b, type: 3}
 --- !u!136 &5516701996625830578
@@ -180,6 +180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AngleSpriteToPlayer
   last_index: 0
+  needs_to_be_flipped: 0
 --- !u!1 &3784465021203413775
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,7 +379,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: ca339de77687254458ef17b50bfb952d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -401,12 +402,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1615415105961375652, guid: 0ff2f73e76bed474b9ead9d7739a9848, type: 3}
+  m_Sprite: {fileID: 1344508824182927529, guid: b01b6b297b8c85247b7f017c310f3ea2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.62, y: 1.07}
+  m_Size: {x: 1.64, y: 2.2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -433,7 +434,7 @@ Animator:
   m_GameObject: {fileID: 7957204466664386919}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: eda2e60f37aa8c94bb8c60f5ba0daea9, type: 2}
+  m_Controller: {fileID: 9100000, guid: 409dcec54b8c8fa45a8065fae628986c, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

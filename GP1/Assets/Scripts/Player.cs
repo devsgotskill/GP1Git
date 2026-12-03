@@ -72,10 +72,10 @@ public class Player : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        //if (!GameDataManager.Instance.HasSavedData())
-        //{
-        //    SavePlayerData();
-        //}
+        if (!GameDataManager.Instance.HasSavedData())
+        {
+            SavePlayerData();
+        }
     }
 
     private void OnEnable()
@@ -186,7 +186,8 @@ public class Player : MonoBehaviour, IDamageable
     public void AddAmmo()
     {
         _revolver.AddAmmo();
-        _scorpion.AddAmmo();
+        if (_hasScorpion)
+            _scorpion.AddAmmo();
     }
 
     public void AddScorpionAmmo()

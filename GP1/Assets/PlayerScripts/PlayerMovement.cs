@@ -65,7 +65,7 @@ public class PlayerMovement : MonoBehaviour
         inputActions.Player.Disable();
     }
 
-    private void Update()
+    public void UpdatePlayerMovement()
     {
         isGrounded = controller.isGrounded;
 

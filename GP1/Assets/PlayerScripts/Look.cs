@@ -66,7 +66,7 @@ public class Look : MonoBehaviour
 
     private void OnDisable() => inputActions.Player.Disable();
 
-    private void LateUpdate()
+    public void UpdateLook()
     {
         Vector2 lookInput = inputActions.Player.Look.ReadValue<Vector2>();
 

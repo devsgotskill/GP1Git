@@ -7,6 +7,11 @@ public class PlayingState : State
     private PlayerInputActions _inputActions;
     [SerializeField] private Door door;
     [SerializeField] private EndLevelTrigger end_level_trigger;
+    private List<EnemyBase> _enemies = new List<EnemyBase>();
+    private List<ProjectileScript> _projectiles = new List<ProjectileScript>();
+    [SerializeField] private Player _player;
+    [SerializeField] private PlayerMovement _playerMovement;
+    [SerializeField] private Look _look;
 
     private void Awake()
     {
@@ -38,9 +43,10 @@ public class PlayingState : State
         }
     }
 
-    private List<EnemyBase> _enemies = new List<EnemyBase>();
-
-    [SerializeField] private Player _player;
+    public void AddProjectile(ProjectileScript projectile)
+    {
+        _projectiles.Add(projectile);
+    }
 
     public void AddEnemy(EnemyBase enemy)
     {
@@ -53,6 +59,7 @@ public class PlayingState : State
         base.UpdateState();
 
         _player.UpdatePlayer();
+        _playerMovement.UpdatePlayerMovement();
 
         for (int i = _enemies.Count - 1; i >= 0; i--)
         {
@@ -68,6 +75,20 @@ public class PlayingState : State
             }
         }
 
+        for (int i = _projectiles.Count - 1; i >= 0; i--)
+        {
+            if (_projectiles[i].IsDead())
+            {
+                GameObject projectileToDestroy = _projectiles[i].gameObject;
+                _projectiles.Remove(_projectiles[i]);
+                Destroy(projectileToDestroy);
+            }
+            else
+            {
+                _projectiles[i].UpdateProjectile();
+            }
+        }
+
         if (_inputActions.Player.Pause.WasPressedThisFrame())
         {
             Debug.Log("Pausing game");
@@ -76,6 +97,8 @@ public class PlayingState : State
 
         door.MoveDoorDown();
         end_level_trigger.MoveDoorUP();
+
+        _look.UpdateLook();
 
         // Player, enemies, etc will be updated through here later on,
         // along with the input necessary to change to other states such

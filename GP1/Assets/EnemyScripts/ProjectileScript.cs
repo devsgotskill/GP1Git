@@ -10,18 +10,25 @@ public class ProjectileScript : MonoBehaviour
     public Vector3 destination_coords;
     private Vector3 movement_vector;
 
+    private bool _toRemove;
+
     private void Start()
     {
+
+        GameManager.Instance.AddProjectile(this);
+
+        _toRemove = false;
+
         movement_vector = (destination_coords - transform.position).normalized * travel_speed;
     }
 
-    private void Update()
+    public void UpdateProjectile()
     {
         lifespan -= Time.deltaTime;
         transform.position += movement_vector * Time.deltaTime;
         if (lifespan <= 0)
         {
-            Destroy(gameObject);
+            _toRemove = true;
         }
     }
 
@@ -32,6 +39,12 @@ public class ProjectileScript : MonoBehaviour
             // Added by the unimpeachable, god lord of programming, Pierre FREDERICK Martin
             FearManager.Instance.IncreaseFearByAmount(fear_damage);
         }
-        Destroy(gameObject);
+
+        _toRemove = true;
+    }
+
+    public bool IsDead()
+    {
+        return _toRemove;
     }
 }
