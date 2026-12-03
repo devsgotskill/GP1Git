@@ -13,7 +13,7 @@ public class EndLevelTrigger : MonoBehaviour
 
     public void MoveDoorUP()
     {
-        if (door.GetComponent<Door>().door_touched == false)
+        if (door.door_touched == false)
         {
             Vector3 move_pos_down = new Vector3(door.transform.position.x, new_pos, door.transform.position.z);
 

@@ -207,7 +207,7 @@ PrefabInstance:
       objectReference: {fileID: 1651803601}
     - target: {fileID: 6828929029513235169, guid: 41801cee59e73c845ba7854bf331133a, type: 3}
       propertyPath: new_pos
-      value: -4
+      value: -1.41913
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
