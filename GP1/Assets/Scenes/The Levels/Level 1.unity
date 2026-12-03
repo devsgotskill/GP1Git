@@ -317,6 +317,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 633369502197693254, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1453405308353921859, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -400,6 +404,10 @@ PrefabInstance:
     - target: {fileID: 1639992734160478968, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
       propertyPath: m_Name
       value: UI
+      objectReference: {fileID: 0}
+    - target: {fileID: 2750003901724396142, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7918883554493990411, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
       propertyPath: _player
@@ -1013,6 +1021,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce07e7ac3ac95d0478120ec62c399220, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseState
+  _pauseText: {fileID: 0}
 --- !u!4 &1090554183
 Transform:
   m_ObjectHideFlags: 0
@@ -1387,6 +1396,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0efddc9d154ea8419f066e1b1656417, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndLevelTrigger
+--- !u!114 &1411296316 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3030055624623160479, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
+  m_PrefabInstance: {fileID: 1191127368}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f551e8dbbd3fc5d4c867dd96e0659f90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Look
 --- !u!114 &1509216396 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6828929029513235169, guid: 41801cee59e73c845ba7854bf331133a, type: 3}
@@ -2041,6 +2061,7 @@ MonoBehaviour:
   end_level_trigger: {fileID: 1384596314}
   _player: {fileID: 89950007}
   _playerMovement: {fileID: 1191127369}
+  _look: {fileID: 1411296316}
 --- !u!4 &2122997062
 Transform:
   m_ObjectHideFlags: 0

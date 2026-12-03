@@ -28,7 +28,7 @@ public class ProjectileScript : MonoBehaviour
         transform.position += movement_vector * Time.deltaTime;
         if (lifespan <= 0)
         {
-            Destroy(gameObject);
+            _toRemove = true;
         }
     }
 
