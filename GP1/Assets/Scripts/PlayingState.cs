@@ -73,11 +73,10 @@ public class PlayingState : State
             Debug.Log("Pausing game");
             GameManager.Instance.SwitchState<PauseState>();
         }
-        
 
-        // TODO - refactor
-        door.MoveDoorUp();
-        end_level_trigger.MoveDoorDown();
+
+        door.MoveDoorDown();
+        end_level_trigger.MoveDoorUP();
 
         // Player, enemies, etc will be updated through here later on,
         // along with the input necessary to change to other states such

@@ -11,7 +11,7 @@ public class EndLevelTrigger : MonoBehaviour
     [SerializeField] private float new_pos;
     [SerializeField] private Player player;
 
-    public void MoveDoorDown()
+    public void MoveDoorUP()
     {
         if (door.door_touched == false)
         {

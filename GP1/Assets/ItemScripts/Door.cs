@@ -13,7 +13,7 @@ public class Door : MonoBehaviour
     [SerializeField] private float new_pos;
 
     //Playing state function
-    public void MoveDoorUp()
+    public void MoveDoorDown()
     {
         if (door_touched == true)
         { 
