@@ -3,7 +3,7 @@ using UnityEngine;
 // Script created by: Damian Zuniga
 public class EnemyHitBox : MonoBehaviour
 {
-    private int damage_amount;
+    [SerializeField] private int damage_amount;
 
     public void Initialise(int the_damage_amount)
     {

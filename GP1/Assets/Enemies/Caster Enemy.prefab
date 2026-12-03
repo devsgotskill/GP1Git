@@ -133,7 +133,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CasterEnemy
   agent_reference: {fileID: 1060573574515331957}
   movement_speed: 5
-  health: 10
+  health: 20
   attack_damage: 2
   inflict_fear: 0
   player_detection_volume: {fileID: 2877707674992578277}
@@ -180,6 +180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AngleSpriteToPlayer
   last_index: 0
+  needs_to_be_flipped: 0
 --- !u!1 &3784465021203413775
 GameObject:
   m_ObjectHideFlags: 0

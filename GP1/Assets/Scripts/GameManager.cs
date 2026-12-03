@@ -18,6 +18,12 @@ public class GameManager : StateMachine
         playingState.AddEnemy(enemy);
     }
 
+    public void AddProjectile(ProjectileScript projectile)
+    {
+        PlayingState playingState = (PlayingState)GetState<PlayingState>();
+        playingState.AddProjectile(projectile);
+    }
+
     void Start()
     {
         SwitchState<PlayingState>();

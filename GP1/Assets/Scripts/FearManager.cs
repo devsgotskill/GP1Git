@@ -43,13 +43,21 @@ public class FearManager : MonoBehaviour
     private Vector3 _center;
     private Vector3 _next, _prev;
 
+    private bool _paused;
+
     // I need this to test how the recoil would look like without fear increesing. So it dosnt interfere with how the recoil looks like when fear is at 0!.
     [Header("devs Testing Grounds!")]
     [SerializeField] private bool enableNaturalFear = true;
 
+    public void SetPaused(bool paused)
+    {
+        _paused = paused;
+    }
 
     public void Start()
     {
+        _paused = false;
+
         _currentWeapon = CurrentWeapon.Revolver;
 
         _center = _crosshair.transform.position;
@@ -66,6 +74,8 @@ public class FearManager : MonoBehaviour
 
     public void Update()
     {
+        if (_paused) return;
+
         _timeSinceOffsetDirectionSwitch += Time.deltaTime;
         if (_timeSinceOffsetDirectionSwitch > _offsetDirectionCooldown)
         {

@@ -175,7 +175,8 @@ public class Player : MonoBehaviour, IDamageable
     public void AddAmmo()
     {
         _revolver.AddAmmo();
-        _scorpion.AddAmmo();
+        if (_hasScorpion)
+            _scorpion.AddAmmo();
     }
 
     public void AddScorpionAmmo()
