@@ -401,7 +401,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5438670382154856140
 RectTransform:
   m_ObjectHideFlags: 0
@@ -498,7 +498,6 @@ MonoBehaviour:
   _timeToReloadBullet: 1
   _shotCooldownLength: 1.2
   _shotDamage: 10
-  _gunAnimation: {fileID: 4021315496960327447}
 --- !u!1 &4852295201573487659
 GameObject:
   m_ObjectHideFlags: 0
@@ -815,7 +814,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8603856652389653208
 RectTransform:
   m_ObjectHideFlags: 0
@@ -890,7 +889,6 @@ MonoBehaviour:
   _timeToReloadMagazine: 3
   _shotCooldownLength: 0.07
   _shotDamage: 5
-  _skAnimation: {fileID: 0}
 --- !u!95 &5712151700036502180
 Animator:
   serializedVersion: 7

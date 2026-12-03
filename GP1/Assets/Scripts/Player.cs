@@ -167,7 +167,7 @@ public class Player : MonoBehaviour, IDamageable
         GameDataManager.Instance.UnlockScorpion();
 
         _scorpion.SetCurrentAmmo(30);
-        _scorpion.SetCurrentAmmo(60);
+        _scorpion.SetReserveAmmo(60);
 
         Debug.Log("Scorpion unlocked!");
         Debug.Log("Has Scorpion: " + _hasScorpion);
@@ -192,7 +192,7 @@ public class Player : MonoBehaviour, IDamageable
 
     public void AddScorpionAmmo()
     {
-        _scorpion.AddAmmo();
+        //_scorpion.AddAmmo();
     }
 
     public void AddHealth(int healthAmount = 50)

@@ -9,7 +9,8 @@ public class Scorpion : MonoBehaviour, IWeapon
         Reloading,
     }
 
-    [SerializeField] private int _extraAmmo, _maxExtraAmmo;
+    [SerializeField] private int _extraAmmo;
+    private readonly int _maxExtraAmmo = 120;
     private readonly int _maxAmmo = 30;
     private int _currentAmmo;
     [SerializeField] private float _timeToReloadMagazine = 3.0f;
@@ -37,7 +38,7 @@ public class Scorpion : MonoBehaviour, IWeapon
         }
         else
         {
-            _currentAmmo = _maxAmmo;
+            _currentAmmo = 0;
         }
     }
 
