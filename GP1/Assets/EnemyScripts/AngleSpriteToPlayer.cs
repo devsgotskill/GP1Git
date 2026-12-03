@@ -7,6 +7,7 @@ public class AngleSpriteToPlayer : MonoBehaviour
     private Vector3 target_direction;
     private float angle;
     public int last_index;
+    public bool needs_to_be_flipped;
 
     private SpriteRenderer sprite_renderer;
 
@@ -35,7 +36,10 @@ public class AngleSpriteToPlayer : MonoBehaviour
         last_index = GetIndex(angle);
 
         //Sprite stuff
-        sprite_renderer.transform.localScale = temp_scale;
+        if (needs_to_be_flipped)
+        {
+            sprite_renderer.transform.localScale = temp_scale;
+        }
     }
 
     private int GetIndex(float angle)

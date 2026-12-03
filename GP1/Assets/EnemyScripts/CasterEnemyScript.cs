@@ -16,20 +16,23 @@ public class CasterEnemy : ShamblerEnemy
         switch (current_state)
         {
             case (enemy_states.idle_state):
-                sprite_animation.Play("cultist_idle");
+                sprite_animation.Play("caster_idle");
                 IdleBehavior();
                 break;
             case (enemy_states.chase_state):
-                sprite_animation.Play("cultist_walk");
+                sprite_animation.Play("caster_walk");
                 ChaseBehavior();
                 break;
             case (enemy_states.attack_state):
+                sprite_animation.Play("caster_attack");
                 AttackBehavior();
                 break;
             case (enemy_states.hurt_state):
+                sprite_animation.Play("caster_hurt");
                 HurtBehavior();
                 break;
             case (enemy_states.death_state):
+                sprite_animation.Play("caster_death");
                 DeathBehavior();
                 break;
         }
@@ -37,11 +40,11 @@ public class CasterEnemy : ShamblerEnemy
 
     public new void AttackBehavior()
     {
-        OrientTowardsPlayer();
         agent_reference.velocity = Vector3.zero;
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0)
         {
+            OrientTowardsPlayer();
             GameObject new_projectile = Instantiate(cast_projectile_prefab, transform.position, Quaternion.identity);
             new_projectile.GetComponent<ProjectileScript>().destination_coords = player_transform_reference.position;
             in_range_to_attack_volume.is_detecting = false;

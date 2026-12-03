@@ -3166,9 +3166,21 @@ PrefabInstance:
       value: Caster Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 5488919777298291606, guid: 2219d43784b509447b407933c2203fdb, type: 3}
+      propertyPath: m_Size.x
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5488919777298291606, guid: 2219d43784b509447b407933c2203fdb, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5488919777298291606, guid: 2219d43784b509447b407933c2203fdb, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 1615415105961375652, guid: 0ff2f73e76bed474b9ead9d7739a9848, type: 3}
+    - target: {fileID: 5488919777298291606, guid: 2219d43784b509447b407933c2203fdb, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8849569858615056311, guid: 2219d43784b509447b407933c2203fdb, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.1
@@ -3222,7 +3234,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3784465021203413775, guid: 2219d43784b509447b407933c2203fdb, type: 3}
+    - {fileID: 3841360966968430613, guid: 2219d43784b509447b407933c2203fdb, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2219d43784b509447b407933c2203fdb, type: 3}

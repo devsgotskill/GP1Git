@@ -180,6 +180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AngleSpriteToPlayer
   last_index: 0
+  needs_to_be_flipped: 1
 --- !u!1 &2414729170722767523
 GameObject:
   m_ObjectHideFlags: 0
