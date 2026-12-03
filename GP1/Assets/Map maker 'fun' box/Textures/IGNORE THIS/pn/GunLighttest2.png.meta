@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d5941db3b61531647b528fe18decbade
+guid: abcfd4f4f773a6f46aadbb1a2e00c7c7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3512362600518400835
-    second: GunSpriteSheet_0
+      213: -620837823750070323
+    second: GunLighttest2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,11 +100,11 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: GunSpriteSheet_0
+      name: GunLighttest2_4
       rect:
         serializedVersion: 2
         x: 44
-        y: 135
+        y: 138
         width: 34
         height: 81
       alignment: 0
@@ -115,18 +115,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 34b34460d2b6eb030800000000000000
-      internalID: 3512362600518400835
+      spriteID: dcf1044e9475267f0800000000000000
+      internalID: -620837823750070323
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GunSpriteSheet_1
+      name: GunLighttest2_5
       rect:
         serializedVersion: 2
         x: 176
-        y: 141
+        y: 144
         width: 39
         height: 88
       alignment: 0
@@ -137,18 +137,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 32aa7a4735e374448b24fa341a6cf7b1
-      internalID: 845094957
+      spriteID: 4bdae82e559a8834d9b6961ba081818f
+      internalID: -1615453398
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GunSpriteSheet_2
+      name: GunLighttest2_1
       rect:
         serializedVersion: 2
-        x: 14
-        y: 3
+        x: 25
+        y: 9
         width: 37
         height: 84
       alignment: 0
@@ -159,14 +159,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd24451d0a9528a49b37fbc930503131
-      internalID: -863393515
+      spriteID: c4ff72ae23138344d8ffdda4fce1261d
+      internalID: 1808989072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GunSpriteSheet_3
+      name: GunLighttest2_2
       rect:
         serializedVersion: 2
         x: 102
@@ -181,18 +181,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf504719c4993e04581a37ac2326db7a
-      internalID: 92109720
+      spriteID: 7bedb9764b4c5e047bf4f346b052b499
+      internalID: -957190529
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GunSpriteSheet_4
+      name: GunLighttest2_3
       rect:
         serializedVersion: 2
-        x: 175
-        y: 4
+        x: 178
+        y: 6
         width: 39
         height: 100
       alignment: 0
@@ -203,8 +203,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ffef913538489d4f9bd70eaffb2e713
-      internalID: 2071791484
+      spriteID: 4212992d404909649a38ee62dc4bc552
+      internalID: 1307681192
       vertices: []
       indices: 
       edges: []
@@ -213,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 42a9caf5b40267842bd27c13444cc50d
+    spriteID: 856b4ebef66bf3f4ba99f7baeba4baf1
     internalID: 0
     vertices: []
     indices: 
@@ -225,11 +225,11 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      GunSpriteSheet_0: 3512362600518400835
-      GunSpriteSheet_1: 845094957
-      GunSpriteSheet_2: -863393515
-      GunSpriteSheet_3: 92109720
-      GunSpriteSheet_4: 2071791484
+      GunLighttest2_1: 1808989072
+      GunLighttest2_2: -957190529
+      GunLighttest2_3: 1307681192
+      GunLighttest2_4: -620837823750070323
+      GunLighttest2_5: -1615453398
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,3 +1,4 @@
+using Microsoft.Unity.VisualStudio.Editor;
 using System.Collections.Generic;
 using TMPro.EditorUtilities;
 using UnityEngine;
@@ -5,6 +6,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+using Image = UnityEngine.UI.Image;
 
 public class Player : MonoBehaviour, IDamageable
 {
@@ -25,6 +29,9 @@ public class Player : MonoBehaviour, IDamageable
 
     [SerializeField] private Flashlight _flashlight;
     [SerializeField] private GameObject _vignetteVolume;
+
+    public Image Revolversprite;
+    public Image Skorpionsprite;
 
     private PlayerInputActions _inputActions;
     private bool _hasScorpion;
@@ -86,6 +93,8 @@ public class Player : MonoBehaviour, IDamageable
         if (_inputActions.Player.SwitchRevolver.WasPressedThisFrame())
         {
             _currentWeapon = _revolver;
+            Revolversprite.enabled = true;
+            Skorpionsprite.enabled = false;
             Debug.Log("Switched to Revolver");
         }
 
@@ -96,6 +105,8 @@ public class Player : MonoBehaviour, IDamageable
             if (_hasScorpion)
             {
                 _currentWeapon = _scorpion;
+                Revolversprite.enabled = false;
+                Skorpionsprite.enabled = true;
                 Debug.Log("Switched to Scorpion");
             }
             else
