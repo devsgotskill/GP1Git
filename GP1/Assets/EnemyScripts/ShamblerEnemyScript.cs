@@ -131,7 +131,7 @@ public class ShamblerEnemy : EnemyBase
         SpriteUpdate();
         switch (current_state)
         {
-            case (enemy_states.idle_state):
+            case (enemy_states.idle_state): 
                 sprite_animation.Play("imp_idle");
                 IdleBehavior();
                 break;
