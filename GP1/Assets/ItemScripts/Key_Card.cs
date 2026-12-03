@@ -8,7 +8,7 @@ public class KeyCard : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.layer == 6)
+        if (other.gameObject.CompareTag("Player"))
         {
             keycard_acquired = true;
             gameObject.SetActive(false);

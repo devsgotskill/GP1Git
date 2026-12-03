@@ -23,7 +23,7 @@ public class EndLevelTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.layer == 6)
+        if (other.gameObject.CompareTag("Player") )
         {
             door.door_touched = false;
         }
