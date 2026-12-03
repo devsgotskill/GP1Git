@@ -65,10 +65,10 @@ public class Player : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        //if (!GameDataManager.Instance.HasSavedData())
-        //{
-        //    SavePlayerData();
-        //}
+        if (!GameDataManager.Instance.HasSavedData())
+        {
+            SavePlayerData();
+        }
     }
 
     private void OnEnable()
