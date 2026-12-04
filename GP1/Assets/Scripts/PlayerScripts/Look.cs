@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class Look : MonoBehaviour
@@ -39,6 +40,11 @@ public class Look : MonoBehaviour
     [SerializeField] private float maxRecoilCameraMultiplier = 0.5f;
     [SerializeField] private float recoilCameraSmoothness = 13f;
 
+    [Header("Camera Knockback")]
+    [SerializeField] private float cameraShovePitch = 8f;
+    [SerializeField] private float cameraShoveRoll = 10f;
+    [SerializeField] private float cameraShoveRecovery = 5f;
+
     private PlayerInputActions inputActions;
     private float cameraPitch = 0f;
     private Vector3 cameraDefaultLocalPos;
@@ -46,6 +52,9 @@ public class Look : MonoBehaviour
     private float currentTiltZ;
     private float currentTiltX;
     private float currentCameraRecoil;
+
+    private float currentShovePitch;
+    private float currentShoveRoll;
 
     private void Awake()
     {
@@ -65,6 +74,17 @@ public class Look : MonoBehaviour
     private void OnEnable() => inputActions.Player.Enable();
 
     private void OnDisable() => inputActions.Player.Disable();
+
+    public void ApplyKnockbackCamera(Vector3 knockbackDirection)
+    {
+        Vector3 localDirection = transform.InverseTransformDirection(knockbackDirection);
+
+        currentShovePitch += -localDirection.z * cameraShovePitch;
+        currentShoveRoll += -localDirection.x * cameraShoveRoll;
+
+        currentShovePitch = Mathf.Clamp(currentShovePitch, -20f, 20f);
+        currentShoveRoll = Mathf.Clamp(currentShoveRoll, -20f, 20f);
+    }
 
     public void UpdateLook()
     {
@@ -97,7 +117,10 @@ public class Look : MonoBehaviour
 
         currentCameraRecoil = Mathf.Lerp(currentCameraRecoil, targetRecoil, Time.deltaTime * recoilCameraSmoothness);
 
-        cameraTransform.localRotation = Quaternion.Euler(cameraPitch + currentCameraRecoil, 0f, 0f) * tiltRotation;
+        currentShovePitch = Mathf.Lerp(currentShovePitch, 0f, Time.deltaTime * cameraShoveRecovery);
+
+        currentShoveRoll = Mathf.Lerp(currentShoveRoll, 0f, Time.deltaTime * cameraShoveRecovery);
+        cameraTransform.localRotation = Quaternion.Euler(cameraPitch + currentCameraRecoil + currentShovePitch, 0f, currentShoveRoll) * tiltRotation;
 
         if (enableHeadBob && cameraTransform != null)
         {

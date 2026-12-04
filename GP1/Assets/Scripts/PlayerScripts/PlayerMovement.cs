@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
@@ -28,6 +29,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float knockbackForce = 8f;
     [SerializeField] private float knockbackResistance = 5f;
 
+    [Header("Camera References")]
+    [SerializeField] private Look look;
+
     public bool IsCrouching => isCrouching;
 
     private Vector3 currentMoveVelocity;
@@ -51,6 +55,11 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         inputActions = new PlayerInputActions();
+
+        if (look == null)
+        {
+            look = GetComponent<Look>();
+        }
 
         standingHeight = controller.height;
         standingCenter = controller.center;
@@ -78,6 +87,11 @@ public class PlayerMovement : MonoBehaviour
         direction.Normalize();
 
         knockbackVelocity = direction * knockbackForce;
+
+        if (look != null)
+        {
+            look.ApplyKnockbackCamera(direction);
+        }
     }
 
     public void UpdatePlayerMovement()
@@ -96,11 +110,8 @@ public class PlayerMovement : MonoBehaviour
             if (isCrouching)
             {
                 controller.height = crouchHeight;
-                controller.center = new Vector3(
-                    standingCenter.x,
-                    standingCenter.y - (standingHeight - crouchHeight) / 2f,
-                    standingCenter.z
-                );
+                controller.center = new Vector3(standingCenter.x, standingCenter.y - (standingHeight - crouchHeight) / 2f, standingCenter.z);
+
             }
             else
             {
@@ -118,11 +129,7 @@ public class PlayerMovement : MonoBehaviour
                 targetCameraPosition.y -= crouchCameraOffset;
             }
 
-            cameraTransform.localPosition = Vector3.Lerp(
-                cameraTransform.localPosition,
-                targetCameraPosition,
-                Time.deltaTime * crouchSmoothness
-            );
+            cameraTransform.localPosition = Vector3.Lerp(cameraTransform.localPosition, targetCameraPosition, Time.deltaTime * crouchSmoothness);
         }
 
         bool isSprinting = !isCrouching && inputActions.Player.Sprint.IsPressed();
