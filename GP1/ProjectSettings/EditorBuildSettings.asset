@@ -20,9 +20,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/WinScreen.unity
     guid: cc79da1e45670174fa37467707c55d70
-  - enabled: 1
-    path: Assets/Scenes/Settings.unity
-    guid: 315ab3eeffa81374c8ebd32bbbd1b45f
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 0971dab7311bf5147b9119c5dbc009d0, type: 3}

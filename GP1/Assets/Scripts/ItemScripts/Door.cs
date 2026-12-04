@@ -26,9 +26,9 @@ public class Door : MonoBehaviour
 
     }
 
-    private void OnCollisionStay(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.CompareTag("Player") && keycard.GetComponent<KeyCard>().keycard_acquired == true)
+        if (other.gameObject.CompareTag("Player") && keycard.GetComponent<KeyCard>().keycard_acquired == true)
         {
             door_touched = true;
         }
