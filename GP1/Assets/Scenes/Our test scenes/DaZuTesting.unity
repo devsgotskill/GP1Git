@@ -1869,6 +1869,10 @@ PrefabInstance:
       propertyPath: deceleration
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 4111027369964024278, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
+      propertyPath: knockbackForce
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 8246844392248271018, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
       propertyPath: m_Name
       value: Player
