@@ -25,6 +25,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float acceleration = 9f;
     [SerializeField] private float deceleration = 14f;
 
+    [Header("Knockback Settings")]
+    [SerializeField] private float knockbackForce = 8f;
+    [SerializeField] private float knockbackResistance = 5f;
+
+    private Vector3 knockbackVelocity;
+
     public bool IsCrouching => isCrouching;
 
     private Vector3 currentMoveVelocity;
@@ -53,6 +59,14 @@ public class PlayerMovement : MonoBehaviour
         {
             cameraDefaultPosition = cameraTransform.localPosition;
         }
+    }
+    public void ApplyKnockback(Vector3 attackerPosition)
+    {
+        Vector3 knockbackDirection = transform.position - attackerPosition;
+        knockbackDirection.y = 0f;
+        knockbackDirection.Normalize();
+
+        knockbackVelocity = knockbackDirection * knockbackForce;
     }
 
     private void OnEnable()
@@ -101,6 +115,8 @@ public class PlayerMovement : MonoBehaviour
 
             cameraTransform.localPosition = Vector3.Lerp(cameraTransform.localPosition, targetCameraPosition, Time.deltaTime * crouchSmoothness);
         }
+
+
 
         bool isSprinting = !isCrouching && inputActions.Player.Sprint.IsPressed();
 
@@ -167,6 +183,10 @@ public class PlayerMovement : MonoBehaviour
         }
 
         velocity.y += gravity * Time.deltaTime;
-        controller.Move(velocity * Time.deltaTime);
+        knockbackVelocity = Vector3.Lerp(knockbackVelocity, Vector3.zero, knockbackResistance * Time.deltaTime);
+
+        controller.Move((currentMoveVelocity + knockbackVelocity) * Time.deltaTime);
+
+
     }
 }
