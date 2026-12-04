@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UIElements;
@@ -7,12 +8,12 @@ using UnityEngine.UIElements;
 // Script created by: Damian Zuniga
 public class EnemyBase : MonoBehaviour, IDamageable
 {
-    [SerializeField] protected NavMeshAgent agent_reference;
     [SerializeField] protected float movement_speed;
     [SerializeField] protected int health;
     [SerializeField] protected int attack_damage;
     [SerializeField] private float inflict_fear;
     private Vector3 speed_before_pause;
+    [SerializeField] protected NavMeshAgent agent_reference;
     protected Transform player_transform_reference;
 
     protected enum enemy_states
@@ -26,7 +27,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
     }
 
     protected enemy_states current_state = enemy_states.idle_state;
-    protected Animator sprite_animation;
+    [SerializeField ]protected Animator sprite_animation;
     protected AngleSpriteToPlayer angle_to_player;
     protected float countdown_timer;
     protected bool is_dead = false;
@@ -34,7 +35,6 @@ public class EnemyBase : MonoBehaviour, IDamageable
     private void Start()
     {
         player_transform_reference = GameObject.FindWithTag("Player").transform;
-        sprite_animation = GetComponentInChildren<Animator>();
         angle_to_player = GetComponent<AngleSpriteToPlayer>();
     }
 
@@ -47,12 +47,14 @@ public class EnemyBase : MonoBehaviour, IDamageable
     public void EnableEnemyNavMeshAgent()
     {
         agent_reference.isStopped = false;
+        sprite_animation.speed = 1;
         agent_reference.velocity = speed_before_pause;
     }
 
-    public void DisableEnemyNavMeshAgent()
+    public async Task DisableEnemyNavMeshAgent()
     {
         agent_reference.isStopped = true;
+        sprite_animation.speed = 0;
         speed_before_pause = agent_reference.velocity;
         agent_reference.velocity = Vector3.zero;
     }
