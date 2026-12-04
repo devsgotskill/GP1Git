@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2256516062372427297}
   - component: {fileID: 2090289443866062233}
   - component: {fileID: 4188377803358660848}
+  - component: {fileID: -657602589975460219}
   - component: {fileID: 6828929029513235169}
   m_Layer: 0
   m_Name: Door
@@ -112,7 +113,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.1328968, z: 2.6098056}
+  m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: -0.023053054, z: -0.80490273}
 --- !u!54 &4188377803358660848
 Rigidbody:
@@ -141,6 +142,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 122
   m_CollisionDetection: 0
+--- !u!65 &-657602589975460219
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4110747979314195723}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 2, z: 2}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6828929029513235169
 MonoBehaviour:
   m_ObjectHideFlags: 0

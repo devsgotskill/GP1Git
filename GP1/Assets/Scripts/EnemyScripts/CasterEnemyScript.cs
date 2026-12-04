@@ -1,0 +1,56 @@
+using System.Runtime.CompilerServices;
+using UnityEngine;
+
+// Script created by: Damian Zuniga
+public class CasterEnemy : ShamblerEnemy
+{
+    public GameObject cast_projectile_prefab;
+
+    private void Awake()
+    {
+        hit_box = null;
+    }
+    public override void UpdateEnemy()
+    {
+        SpriteUpdate();
+        switch (current_state)
+        {
+            case (enemy_states.idle_state):
+                sprite_animation.Play("caster_idle");
+                IdleBehavior();
+                break;
+            case (enemy_states.chase_state):
+                sprite_animation.Play("caster_walk");
+                ChaseBehavior();
+                break;
+            case (enemy_states.attack_state):
+                sprite_animation.Play("caster_attack");
+                AttackBehavior();
+                break;
+            case (enemy_states.hurt_state):
+                sprite_animation.Play("caster_hurt");
+                HurtBehavior();
+                break;
+            case (enemy_states.death_state):
+                sprite_animation.Play("caster_death");
+                DeathBehavior();
+                break;
+        }
+    }
+
+    public new void AttackBehavior()
+    {
+        agent_reference.velocity = Vector3.zero;
+        OrientTowardsPlayer();
+        countdown_timer -= Time.deltaTime;
+        if (countdown_timer <= 0)
+        {
+            GameObject new_projectile = Instantiate(cast_projectile_prefab, transform.position, Quaternion.identity);
+            new_projectile.GetComponent<ProjectileScript>().destination_coords = player_transform_reference.position;
+            in_range_to_attack_volume.is_detecting = false;
+            countdown_timer = chase_time;
+            Debug.Log("Entering Chase Time");
+            current_state = enemy_states.chase_state;
+        }
+    }
+}
