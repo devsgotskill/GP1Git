@@ -7,10 +7,12 @@ public class Door : MonoBehaviour
     [SerializeField] private KeyCard keycard;
 
      public float move_speed;
-     public bool door_touched = false;
+     public bool door_touched;
 
     [Header("Modify")]
     [SerializeField] private float new_pos;
+
+
 
     //Playing state function
     public void MoveDoorDown()
@@ -24,7 +26,7 @@ public class Door : MonoBehaviour
 
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnCollisionStay(Collision collision)
     {
         if (collision.gameObject.CompareTag("Player") && keycard.GetComponent<KeyCard>().keycard_acquired == true)
         {
@@ -32,4 +34,8 @@ public class Door : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        door_touched = false;
+    }
 }
