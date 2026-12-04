@@ -3,13 +3,17 @@ using UnityEngine.SceneManagement;
 
 public class Menu : MonoBehaviour
 {
+    [SerializeField] private GameObject main_menu;
+    [SerializeField] private GameObject settings;
+
     public void StartButton()
     {
         SceneManager.LoadScene("Scenes/The Levels/Level 1");
     }
     public void SettingsButton()
     {
-        SceneManager.LoadScene("Scenes/Settings");
+        settings.SetActive(true);
+        main_menu.SetActive(false);
     }
     public void ExitButton()
     {
@@ -17,6 +21,7 @@ public class Menu : MonoBehaviour
     }
     public void BackButton()
     {
-        SceneManager.LoadScene("Scenes/Menu");
+        settings.SetActive(false);
+        main_menu.SetActive(true);
     }
 }
