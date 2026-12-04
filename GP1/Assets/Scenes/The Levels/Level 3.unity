@@ -3421,6 +3421,10 @@ PrefabInstance:
       propertyPath: keycard
       value: 
       objectReference: {fileID: 1651803601}
+    - target: {fileID: 6828929029513235169, guid: 41801cee59e73c845ba7854bf331133a, type: 3}
+      propertyPath: new_pos
+      value: -4.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6128,7 +6132,7 @@ PrefabInstance:
       objectReference: {fileID: 1282297025}
     - target: {fileID: 2500757197190846634, guid: a5858de5c62d5eb44a44154819eb42cb, type: 3}
       propertyPath: new_pos
-      value: -1.41913
+      value: -0.15
       objectReference: {fileID: 0}
     - target: {fileID: 6329808022751680623, guid: a5858de5c62d5eb44a44154819eb42cb, type: 3}
       propertyPath: m_LocalPosition.x
