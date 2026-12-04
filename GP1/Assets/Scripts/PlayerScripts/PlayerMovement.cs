@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
@@ -29,11 +28,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float knockbackForce = 8f;
     [SerializeField] private float knockbackResistance = 5f;
 
-    private Vector3 knockbackVelocity;
-
     public bool IsCrouching => isCrouching;
 
     private Vector3 currentMoveVelocity;
+    private Vector3 knockbackVelocity;
+
     private CharacterController controller;
     private PlayerInputActions inputActions;
 
@@ -52,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         inputActions = new PlayerInputActions();
+
         standingHeight = controller.height;
         standingCenter = controller.center;
 
@@ -59,14 +59,6 @@ public class PlayerMovement : MonoBehaviour
         {
             cameraDefaultPosition = cameraTransform.localPosition;
         }
-    }
-    public void ApplyKnockback(Vector3 attackerPosition)
-    {
-        Vector3 knockbackDirection = transform.position - attackerPosition;
-        knockbackDirection.y = 0f;
-        knockbackDirection.Normalize();
-
-        knockbackVelocity = knockbackDirection * knockbackForce;
     }
 
     private void OnEnable()
@@ -77,6 +69,15 @@ public class PlayerMovement : MonoBehaviour
     private void OnDisable()
     {
         inputActions.Player.Disable();
+    }
+
+    public void ApplyKnockback(Vector3 attackerPosition)
+    {
+        Vector3 direction = transform.position - attackerPosition;
+        direction.y = 0f;
+        direction.Normalize();
+
+        knockbackVelocity = direction * knockbackForce;
     }
 
     public void UpdatePlayerMovement()
@@ -95,7 +96,11 @@ public class PlayerMovement : MonoBehaviour
             if (isCrouching)
             {
                 controller.height = crouchHeight;
-                controller.center = new Vector3(standingCenter.x, standingCenter.y - (standingHeight - crouchHeight) / 2f, standingCenter.z);
+                controller.center = new Vector3(
+                    standingCenter.x,
+                    standingCenter.y - (standingHeight - crouchHeight) / 2f,
+                    standingCenter.z
+                );
             }
             else
             {
@@ -113,10 +118,12 @@ public class PlayerMovement : MonoBehaviour
                 targetCameraPosition.y -= crouchCameraOffset;
             }
 
-            cameraTransform.localPosition = Vector3.Lerp(cameraTransform.localPosition, targetCameraPosition, Time.deltaTime * crouchSmoothness);
+            cameraTransform.localPosition = Vector3.Lerp(
+                cameraTransform.localPosition,
+                targetCameraPosition,
+                Time.deltaTime * crouchSmoothness
+            );
         }
-
-
 
         bool isSprinting = !isCrouching && inputActions.Player.Sprint.IsPressed();
 
@@ -142,20 +149,13 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 targetVelocity = move * currentSpeed;
 
-        float currentAcceleration;
-
-        if (moveInput.magnitude > 0.1f)
-        {
-            currentAcceleration = acceleration;
-        }
-        else
-        {
-            currentAcceleration = deceleration;
-        }
+        float currentAcceleration = moveInput.magnitude > 0.1f ? acceleration : deceleration;
 
         currentMoveVelocity = Vector3.MoveTowards(currentMoveVelocity, targetVelocity, currentAcceleration * Time.deltaTime);
 
-        controller.Move(currentMoveVelocity * Time.deltaTime);
+        knockbackVelocity = Vector3.Lerp(knockbackVelocity, Vector3.zero, knockbackResistance * Time.deltaTime);
+
+        controller.Move((currentMoveVelocity + knockbackVelocity) * Time.deltaTime);
 
         if (isGrounded)
         {
@@ -183,10 +183,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         velocity.y += gravity * Time.deltaTime;
-        knockbackVelocity = Vector3.Lerp(knockbackVelocity, Vector3.zero, knockbackResistance * Time.deltaTime);
-
-        controller.Move((currentMoveVelocity + knockbackVelocity) * Time.deltaTime);
-
-
+        controller.Move(velocity * Time.deltaTime);
     }
 }

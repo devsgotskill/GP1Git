@@ -27,6 +27,7 @@ public class Player : MonoBehaviour, IDamageable
     public Image Skorpionsprite;
 
     private PlayerInputActions _inputActions;
+    private PlayerMovement _playerMovement;
     private bool _hasScorpion;
 
     private void Awake()
@@ -35,6 +36,7 @@ public class Player : MonoBehaviour, IDamageable
         _health = _maxHealth;
 
         _inputActions = new PlayerInputActions();
+        _playerMovement = GetComponent<PlayerMovement>();
 
         _revolver.SetCurrentAmmo(12);
         _revolver.SetCurrentAmmo(24);
@@ -130,7 +132,9 @@ public class Player : MonoBehaviour, IDamageable
             _vignetteVolume.SetActive(true);
         }
         else
+        {
             _vignetteVolume.SetActive(false);
+        }
 
         if (_health <= 0)
         {
@@ -179,13 +183,15 @@ public class Player : MonoBehaviour, IDamageable
     public void AddAmmo()
     {
         _revolver.AddAmmo();
+
         if (_hasScorpion)
+        {
             _scorpion.AddAmmo();
+        }
     }
 
     public void AddScorpionAmmo()
     {
-        //_scorpion.AddAmmo();
     }
 
     public void AddHealth(int healthAmount = 50)
@@ -193,12 +199,24 @@ public class Player : MonoBehaviour, IDamageable
         _health += healthAmount;
 
         if (_health > _maxHealth)
+        {
             _health = _maxHealth;
+        }
     }
 
     public void TakeDamage(int damage_taken)
     {
         _health -= damage_taken;
+    }
+
+    public void TakeDamage(int damage_taken, Vector3 attackerPosition)
+    {
+        _health -= damage_taken;
+
+        if (_playerMovement != null)
+        {
+            _playerMovement.ApplyKnockback(attackerPosition);
+        }
     }
 
     public string CurrentAmmunition()
