@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
@@ -31,6 +32,16 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Camera References")]
     [SerializeField] private Look look;
+    [Header("Footstep Audio")]
+    [SerializeField] private AudioSource footstepAudioSource;
+    [SerializeField] private AudioClip[] footstepSounds;
+
+    [SerializeField] private float walkStepInterval = 0.55f;
+    [SerializeField] private float sprintStepInterval = 0.3f;
+    [SerializeField] private float crouchStepInterval = 0.75f;
+    [SerializeField] private bool isSprinting;
+
+    private float footstepTimer;
 
     public bool IsCrouching => isCrouching;
 
@@ -51,6 +62,42 @@ public class PlayerMovement : MonoBehaviour
     private bool isGrounded;
     private bool isCrouching;
 
+    private void HandleFootsteps()
+    {
+        if (!controller.isGrounded || currentMoveVelocity.magnitude < 0.1f)
+        {
+            footstepTimer = 0f;
+            return;
+        }
+
+        float stepInterval;
+
+        if (isCrouching)
+        {
+            stepInterval = crouchStepInterval;
+        }
+        else if (isSprinting)
+        {
+            stepInterval = sprintStepInterval;
+        }
+        else
+        {
+            stepInterval = walkStepInterval;
+        }
+
+        footstepTimer += Time.deltaTime;
+
+        if (footstepTimer >= stepInterval)
+        {
+            footstepTimer = 0f;
+
+            if (footstepSounds.Length > 0 && footstepAudioSource != null)
+            {
+                AudioClip clip = footstepSounds[Random.Range(0, footstepSounds.Length)];
+                footstepAudioSource.PlayOneShot(clip);
+            }
+        }
+    }
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -96,6 +143,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void UpdatePlayerMovement()
     {
+        HandleFootsteps();
+
         isGrounded = controller.isGrounded;
 
         if (isGrounded && velocity.y < 0)
@@ -132,7 +181,7 @@ public class PlayerMovement : MonoBehaviour
             cameraTransform.localPosition = Vector3.Lerp(cameraTransform.localPosition, targetCameraPosition, Time.deltaTime * crouchSmoothness);
         }
 
-        bool isSprinting = !isCrouching && inputActions.Player.Sprint.IsPressed();
+        isSprinting = !isCrouching && inputActions.Player.Sprint.IsPressed();
 
         float currentSpeed;
 
