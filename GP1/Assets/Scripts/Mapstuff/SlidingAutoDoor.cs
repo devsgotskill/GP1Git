@@ -30,10 +30,10 @@ public class SlidingAutoDoor : MonoBehaviour
 
         _closeAfter = false;
 
-        _localZLeftStart = _leftDoor.transform.position.z;
+        _localZLeftStart = _leftDoor.transform.localPosition.z;
         _localZLeftEnd = _localZLeftStart + 1.5f;
 
-        _localZRightStart = _rightDoor.transform.position.z;
+        _localZRightStart = _rightDoor.transform.localPosition.z;
         _localZRightEnd = _localZRightStart - 1.5f;
 
         _elapsedTime = 0;
@@ -48,10 +48,10 @@ public class SlidingAutoDoor : MonoBehaviour
 
         if (_state == DoorState.Opening && _elapsedTime <= _timeToOpen)
         {
-            _leftDoor.transform.position = new Vector3(_leftDoor.transform.position.x, _leftDoor.transform.position.y,
+            _leftDoor.transform.localPosition = new Vector3(_leftDoor.transform.localPosition.x, _leftDoor.transform.localPosition.y,
                 Mathf.Lerp(_localZLeftStart, _localZLeftEnd, _elapsedTime / _timeToOpen));
 
-            _rightDoor.transform.position = new Vector3(_rightDoor.transform.position.x, _rightDoor.transform.position.y,
+            _rightDoor.transform.localPosition = new Vector3(_rightDoor.transform.localPosition.x, _rightDoor.transform.localPosition.y,
                 Mathf.Lerp(_localZRightStart, _localZRightEnd, _elapsedTime / _timeToOpen));
 
         }
@@ -63,10 +63,10 @@ public class SlidingAutoDoor : MonoBehaviour
 
         if (_state == DoorState.Closing && _elapsedTime <= _timeToOpen)
         {
-            _leftDoor.transform.position = new Vector3(_leftDoor.transform.position.x, _leftDoor.transform.position.y,
+            _leftDoor.transform.localPosition = new Vector3(_leftDoor.transform.localPosition.x, _leftDoor.transform.localPosition.y,
                 Mathf.Lerp(_localZLeftEnd, _localZLeftStart, _elapsedTime / _timeToOpen));
 
-            _rightDoor.transform.position = new Vector3(_rightDoor.transform.position.x, _rightDoor.transform.position.y,
+            _rightDoor.transform.localPosition = new Vector3(_rightDoor.transform.localPosition.x, _rightDoor.transform.localPosition.y,
                 Mathf.Lerp(_localZRightEnd, _localZRightStart, _elapsedTime / _timeToOpen));
 
         }
