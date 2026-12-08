@@ -24,13 +24,22 @@ public class EnemyBase : MonoBehaviour, IDamageable
         hurt_state = 3,
         wander_state = 4,
         death_state = 5,
+        cooldown_state = 6,
     }
 
-    protected enemy_states current_state = enemy_states.idle_state;
+    protected enemy_states current_state = enemy_states.wander_state;
     [SerializeField ]protected Animator sprite_animation;
     protected AngleSpriteToPlayer angle_to_player;
     protected float countdown_timer;
+    [SerializeField] protected float chase_time;
+    [SerializeField] protected float attack_cooldown_time;
     protected bool is_dead = false;
+
+    // Wander Stuff
+    [SerializeField] private float wander_time;
+    [SerializeField] private float wander_radius;
+    [SerializeField] protected DetectionVolume player_detection_volume;
+    [SerializeField] protected DetectionVolume in_range_to_attack_volume;
 
     private void Start()
     {
@@ -107,5 +116,55 @@ public class EnemyBase : MonoBehaviour, IDamageable
     public virtual bool IsDead()
     {
         return is_dead;
+    }
+
+    protected void WanderBehavior()
+    {
+        agent_reference.speed = movement_speed;
+        countdown_timer -= Time.deltaTime;
+
+        if (countdown_timer <= 0)
+        {
+            Vector3 next_position = SetWanderDestination(transform.position, wander_radius, -1);
+            agent_reference.SetDestination(next_position);
+            transform.LookAt(next_position);
+            countdown_timer = wander_time;
+        }
+
+        if (player_detection_volume.is_detecting)
+        {
+            current_state = enemy_states.chase_state;
+        }
+
+        if (in_range_to_attack_volume.is_detecting)
+        {
+            current_state = enemy_states.attack_state;
+        }
+    }
+
+    private static Vector3 SetWanderDestination(Vector3 origin, float distance, int layermask) // Needs a fuckton of refinement, but a good start for now!
+    {
+        Vector3 random_direction = UnityEngine.Random.insideUnitSphere * distance;
+
+        random_direction += origin;
+
+        NavMeshHit nav_hit;
+
+        NavMesh.SamplePosition(random_direction, out nav_hit, distance, layermask);
+
+        return nav_hit.position;
+    }
+
+    protected void CoolDownBheavior()
+    {
+        countdown_timer -= Time.deltaTime;
+        agent_reference.velocity = Vector3.zero;
+        if (countdown_timer <= 0)
+        {
+            in_range_to_attack_volume.is_detecting = false;
+            countdown_timer = chase_time;
+            Debug.Log("Entering Chase State");
+            current_state = enemy_states.chase_state;
+        }
     }
 }

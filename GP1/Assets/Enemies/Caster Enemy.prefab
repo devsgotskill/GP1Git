@@ -131,16 +131,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8651809024bc59d4bac81aa736327eaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasterEnemy
-  movement_speed: 5
+  movement_speed: 2
   health: 20
   attack_damage: 2
   inflict_fear: 0
   agent_reference: {fileID: 1060573574515331957}
   sprite_animation: {fileID: 5494906077523817991}
+  chase_time: 10
+  attack_cooldown_time: 0.5
+  wander_time: 5
+  wander_radius: 10
   player_detection_volume: {fileID: 2877707674992578277}
   in_range_to_attack_volume: {fileID: 8507886240684844364}
   hit_box: {fileID: 0}
-  chase_time: 10
   attack_time: 0.5
   hurt_time: 0.5
   death_anim_time: 1
