@@ -52,7 +52,7 @@ public class ShamblerEnemy : EnemyBase
         {
             hit_box.enabled = false;
             countdown_timer = attack_cooldown_time;
-            current_state = enemy_states.cooldown_sate;
+            current_state = enemy_states.cooldown_state;
         }
     }
 
@@ -134,7 +134,7 @@ public class ShamblerEnemy : EnemyBase
                 sprite_animation.Play("imp_death");
                 DeathBehavior();
                 break;
-            case (enemy_states.cooldown_sate):
+            case (enemy_states.cooldown_state):
                 sprite_animation.Play("imp_idle");
                 CoolDownBheavior();
                 break;

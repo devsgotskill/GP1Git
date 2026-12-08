@@ -24,7 +24,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
         hurt_state = 3,
         wander_state = 4,
         death_state = 5,
-        cooldown_sate = 6,
+        cooldown_state = 6,
     }
 
     protected enemy_states current_state = enemy_states.wander_state;
