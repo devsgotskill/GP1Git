@@ -82,7 +82,7 @@ public class ShamblerEnemy : EnemyBase
 
     public override void TakeDamage(int damage)
     {
-        if (health <= 0)
+        if (health <= 0) // bleh
         {
             agent_reference.isStopped = true;
             countdown_timer = death_anim_time;
