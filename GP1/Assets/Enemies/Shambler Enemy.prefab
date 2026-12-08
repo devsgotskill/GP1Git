@@ -132,16 +132,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82fa0e5f118b0fb46849b49a06378657, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemy
-  movement_speed: 10
+  movement_speed: 5
   health: 30
-  attack_damage: 2
+  attack_damage: 1
   inflict_fear: 0
   agent_reference: {fileID: 5886735546805771618}
   sprite_animation: {fileID: 5424418382282100688}
+  chase_time: 10
+  attack_cooldown_time: 0.75
+  wander_time: 5
+  wander_radius: 10
   player_detection_volume: {fileID: 3804648598120397545}
   in_range_to_attack_volume: {fileID: 5053665551654262982}
   hit_box: {fileID: 4582284244863839456}
-  chase_time: 10
   attack_time: 0.5
   hurt_time: 0.5
   death_anim_time: 1
@@ -444,7 +447,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 020f04b3bed3c7a4cb7b78be141af056, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitBox
-  damage_amount: 10
 --- !u!1 &8593143006362625277
 GameObject:
   m_ObjectHideFlags: 0

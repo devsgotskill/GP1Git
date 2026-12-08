@@ -8,10 +8,7 @@ using UnityEngine.UIElements;
 // Script created by: Damian Zuniga
 public class ShamblerEnemy : EnemyBase
 {
-    [SerializeField] private DetectionVolume player_detection_volume;
-    [SerializeField] protected DetectionVolume in_range_to_attack_volume;
     [SerializeField] protected EnemyHitBox hit_box;
-    [SerializeField] protected float chase_time = 10;
     [SerializeField] protected float attack_time = 0.5f;
     [SerializeField] protected float hurt_time = 0.5f;
     [SerializeField] protected float death_anim_time = 1;
@@ -19,25 +16,6 @@ public class ShamblerEnemy : EnemyBase
     private void Awake()
     {
         hit_box.enabled = false;
-    }
-
-    public void IdleBehavior()
-    {
-        agent_reference.isStopped = true;
-        if (player_detection_volume.is_detecting) // switch to chase
-        {
-            agent_reference.isStopped = false;
-            countdown_timer = chase_time;
-            Debug.Log("Entering Chase State");
-            current_state = enemy_states.chase_state;
-        }
-
-        if (in_range_to_attack_volume.is_detecting) // switch to attack
-        {
-            countdown_timer = attack_time;
-            Debug.Log("Entering Attack State");
-            current_state = enemy_states.attack_state;
-        }
     }
 
     public void ChaseBehavior()
@@ -51,8 +29,8 @@ public class ShamblerEnemy : EnemyBase
         {
             player_detection_volume.is_detecting = false;
             countdown_timer = chase_time;
-            Debug.Log("Entering Idle State");
-            current_state = enemy_states.idle_state;
+            Debug.Log("Entering Wander State");
+            current_state = enemy_states.wander_state;
         }
 
         if (in_range_to_attack_volume.is_detecting) // switch to attack
@@ -70,13 +48,11 @@ public class ShamblerEnemy : EnemyBase
         countdown_timer -= Time.deltaTime;
         hit_box.enabled = true;
 
-        if (countdown_timer <= 0) // switch to chase
+        if (countdown_timer <= 0) // new funky bullshit added below
         {
-            in_range_to_attack_volume.is_detecting = false;
             hit_box.enabled = false;
-            countdown_timer = chase_time;
-            Debug.Log("Entering Chase State");
-            current_state = enemy_states.chase_state;
+            countdown_timer = attack_cooldown_time;
+            current_state = enemy_states.cooldown_sate;
         }
     }
 
@@ -118,7 +94,7 @@ public class ShamblerEnemy : EnemyBase
             base.TakeDamage(damage);
         }
 
-        if (current_state == enemy_states.chase_state || current_state == enemy_states.idle_state)
+        if (current_state == enemy_states.chase_state || current_state == enemy_states.wander_state)
         { // sets us into the hurt state (shit like animation or whatever) if it makes sense
             countdown_timer = hurt_time;
             Debug.Log("Entering Hurt State");
@@ -131,9 +107,16 @@ public class ShamblerEnemy : EnemyBase
         SpriteUpdate();
         switch (current_state)
         {
-            case (enemy_states.idle_state): 
-                sprite_animation.Play("imp_idle");
-                IdleBehavior();
+            case (enemy_states.wander_state):
+                if (agent_reference.velocity == Vector3.zero)
+                {
+                    sprite_animation.Play("imp_idle");
+                }
+                else
+                {
+                    sprite_animation.Play("imp_walk");
+                }
+                WanderBehavior();
                 break;
             case (enemy_states.chase_state):
                 sprite_animation.Play("imp_walk");
@@ -150,6 +133,10 @@ public class ShamblerEnemy : EnemyBase
             case (enemy_states.death_state):
                 sprite_animation.Play("imp_death");
                 DeathBehavior();
+                break;
+            case (enemy_states.cooldown_sate):
+                sprite_animation.Play("imp_idle");
+                CoolDownBheavior();
                 break;
         }
     }

@@ -15,9 +15,16 @@ public class CasterEnemy : ShamblerEnemy
         SpriteUpdate();
         switch (current_state)
         {
-            case (enemy_states.idle_state):
-                sprite_animation.Play("caster_idle");
-                IdleBehavior();
+            case (enemy_states.wander_state):
+                if (agent_reference.velocity == Vector3.zero)
+                {
+                    sprite_animation.Play("caster_idle");
+                }
+                else
+                {
+                    sprite_animation.Play("caster_walk");
+                }
+                WanderBehavior();
                 break;
             case (enemy_states.chase_state):
                 sprite_animation.Play("caster_walk");
