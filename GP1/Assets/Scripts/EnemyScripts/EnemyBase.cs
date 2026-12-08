@@ -158,11 +158,9 @@ public class EnemyBase : MonoBehaviour, IDamageable
     protected void CoolDownBheavior()
     {
         countdown_timer -= Time.deltaTime;
-        agent_reference.isStopped = true;
         agent_reference.velocity = Vector3.zero;
         if (countdown_timer <= 0)
         {
-            agent_reference.isStopped = false;
             in_range_to_attack_volume.is_detecting = false;
             countdown_timer = chase_time;
             Debug.Log("Entering Chase State");
