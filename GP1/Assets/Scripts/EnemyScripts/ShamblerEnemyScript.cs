@@ -17,10 +17,6 @@ public class ShamblerEnemy : EnemyBase
 
     public void ChaseBehavior()
     {
-        if (previous_state == enemy_states.idle_state)
-        {
-            soundbox.PlayOneShot(monster_sounds[0]);
-        }
         OrientTowardsPlayer();
         agent_reference.destination = player_transform_reference.position;
         agent_reference.speed = movement_speed;
