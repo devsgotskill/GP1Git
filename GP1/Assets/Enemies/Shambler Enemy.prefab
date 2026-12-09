@@ -149,6 +149,14 @@ MonoBehaviour:
   player_detection_volume: {fileID: 3804648598120397545}
   in_range_to_attack_volume: {fileID: 5053665551654262982}
   soundbox: {fileID: 3230763297319021463}
+  monster_sounds:
+  - {fileID: 8300000, guid: c2dd1d0a3255da848a7ed613c4eee17e, type: 3}
+  - {fileID: 8300000, guid: 311eb80d19458614c9a333919d5c3a7e, type: 3}
+  - {fileID: 8300000, guid: dded5bc6bd0de2f48b00535fcd39d9f1, type: 3}
+  - {fileID: 8300000, guid: 04bd6aad542a34b41a3ea44aaabf0e9f, type: 3}
+  - {fileID: 8300000, guid: 6b39f6037f5971d4dae4c3344b9955ba, type: 3}
+  - {fileID: 8300000, guid: 98fec313ba7095e4a9a4938c41140dcd, type: 3}
+  - {fileID: 8300000, guid: e2e8624c4772e1648a19507da0ae4413, type: 3}
   hit_box: {fileID: 4582284244863839456}
 --- !u!136 &3823355850008653037
 CapsuleCollider:
