@@ -177,7 +177,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 4
+  m_Intensity: 8
   m_Range: 75
   m_SpotAngle: 108.64516
   m_InnerSpotAngle: 45.36866
@@ -220,8 +220,8 @@ Light:
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
+  m_ColorTemperature: 15951
+  m_UseColorTemperature: 1
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
@@ -408,7 +408,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scorpion
   _extraAmmo: 0
-  _maxExtraAmmo: 0
   _timeToReloadMagazine: 3
   _shotCooldownLength: 0.07
   _shotDamage: 5
@@ -804,6 +803,15 @@ MonoBehaviour:
   jumpBufferTime: 0.15
   acceleration: 9
   deceleration: 14
+  knockbackForce: 8
+  knockbackResistance: 5
+  look: {fileID: 0}
+  footstepAudioSource: {fileID: 0}
+  footstepSounds: []
+  walkStepInterval: 0.55
+  sprintStepInterval: 0.3
+  crouchStepInterval: 0.75
+  isSprinting: 0
 --- !u!114 &7413105248463366303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -855,6 +863,9 @@ MonoBehaviour:
   recoilCameraMultiplier: 0.4
   maxRecoilCameraMultiplier: 0.5
   recoilCameraSmoothness: 13
+  cameraShovePitch: 8
+  cameraShoveRoll: 10
+  cameraShoveRecovery: 5
 --- !u!114 &57064879105250914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -867,13 +878,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 578498ea185e8b74282429383f9fa055, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  _health: 100
-  _maxHealth: 100
-  _revolverExtraAmmo: 12
-  _maxRevolverAmmo: 24
-  _scorpionExtraAmmo: 0
-  _maxScorpionAmmo: 0
   _revolver: {fileID: 5222557027840719016}
   _scorpion: {fileID: 4754668622945376697}
   _flashlight: {fileID: 4528060658368452405}
   _vignetteVolume: {fileID: 7986878296147206847}
+  Revolversprite: {fileID: 0}
+  Skorpionsprite: {fileID: 0}

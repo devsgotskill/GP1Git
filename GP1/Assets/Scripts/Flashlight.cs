@@ -65,14 +65,14 @@ public class Flashlight : MonoBehaviour
                 _currentBatteryLife -= _batteryDrainSpeed * Time.deltaTime;
                 FearManager.Instance.DecreaseFearOverTime(_fearReductionSpeedMultiplier);
                 _lightWaverDelta += Time.deltaTime;
-                if (_currentBatteryLife < 0.25f)
+                if (_currentBatteryLife < 0.33f)
                 {
                     _lightSource.intensity = Mathf.Lerp(_lastLightValue, _nextLightValue,
                                                         _lightWaverDelta / _lightWaverCooldown);
                     if (_lightWaverDelta >= _lightWaverCooldown)
                     {
                         _lastLightValue = _nextLightValue;
-                        _nextLightValue = Random.Range(5f, 20f);
+                        _nextLightValue = Random.Range(1f, 4f);
 
 
                         _lightWaverDelta = 0;

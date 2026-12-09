@@ -69,6 +69,17 @@ public class Revolver : MonoBehaviour, IWeapon
 
     public void FireWeapon()
     {
+        if (_weaponState == WeaponState.ReadyToFire && _currentAmmo == 0)
+        {
+            _weaponState = WeaponState.Reloading;
+        }
+        if (_weaponState == WeaponState.Reloading && _currentAmmo > 0)
+        {
+            _weaponState = WeaponState.ReadyToFire;
+            _elapsedTimeReloading = 0.0f;
+            _elapsedTimeCoolingDownShot = 0.0f;
+        }
+
         if (_weaponState != WeaponState.ReadyToFire || _currentAmmo == 0)
             return;
 
