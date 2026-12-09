@@ -8,18 +8,19 @@ public class EndLevelTrigger : MonoBehaviour
     [SerializeField] private Door door;
     [SerializeField] private GameObject triggerbox;
     [SerializeField] private float timer;
-    [SerializeField] private float new_pos;
+    [SerializeField] private float orginal_door_pos;
     [SerializeField] private Player player;
 
     public void MoveDoorUP()
     {
         if (door.door_touched == false)
         {
-            Vector3 move_pos_down = new Vector3(door.transform.position.x, new_pos, door.transform.position.z);
+            Vector3 move_pos_down = new Vector3(door.transform.position.x, orginal_door_pos, door.transform.position.z);
 
             door.transform.position = Vector3.MoveTowards(door.transform.position, move_pos_down, door.move_speed * Time.deltaTime);  
         }
     }
+
 
     private void OnTriggerEnter(Collider other)
     {
@@ -33,7 +34,7 @@ public class EndLevelTrigger : MonoBehaviour
     {
         timer -= Time.deltaTime;
 
-        if (timer <= 0) { 
+        if (timer <= 0 && other.CompareTag("Player")) { 
             player.SavePlayerData();
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1); 
         }

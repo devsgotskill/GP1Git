@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4690942556563319497}
-  - component: {fileID: 3659304727911308628}
+  - component: {fileID: 7457081515140974192}
   m_Layer: 0
   m_Name: SoundBox
   m_TagString: Untagged
@@ -26,13 +26,13 @@ Transform:
   m_GameObject: {fileID: 2142823861997181158}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.80999, y: -0, z: -5.94703}
+  m_LocalPosition: {x: -0.92299, y: 1.60564, z: 4.55494}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &3659304727911308628
+--- !u!82 &7457081515140974192
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,11 +41,11 @@ AudioSource:
   m_GameObject: {fileID: 2142823861997181158}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 4c9a7c0c3170ef34887af7a6370e7544, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.348
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -54,7 +54,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 5
+  MaxDistance: 30
   Pan2D: 0
   rolloffMode: 2
   BypassEffects: 0
@@ -64,41 +64,32 @@ AudioSource:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
+      time: 0.12259978
+      value: 1.0002594
+      inSlope: -5.0019917
+      outSlope: -5.0019917
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     - serializedVersion: 3
-      time: 0.3212101
-      value: 0.95775926
-      inSlope: -0.35943043
-      outSlope: -0.35943043
+      time: 0.22498167
+      value: 0.5468674
+      inSlope: -2.2658064
+      outSlope: -2.2658064
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.30794734
-      outWeight: 0.3971785
+      inWeight: 0.37978196
+      outWeight: 0.2575431
     - serializedVersion: 3
-      time: 0.6322386
-      value: 0.53037107
-      inSlope: -3.5089853
-      outSlope: -3.5089853
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.2989777
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
+      time: 0.80789185
       value: 0
-      inSlope: 0
-      outSlope: 0
+      inSlope: -0.20007975
+      outSlope: -0.20007975
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4

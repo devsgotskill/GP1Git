@@ -39,7 +39,7 @@ public class Player : MonoBehaviour, IDamageable
         _playerMovement = GetComponent<PlayerMovement>();
 
         _revolver.SetCurrentAmmo(12);
-        _revolver.SetCurrentAmmo(24);
+        _revolver.SetReserveAmmo(24);
 
         if (GameDataManager.Instance != null)
         {
@@ -50,10 +50,10 @@ public class Player : MonoBehaviour, IDamageable
                 _health = GameDataManager.Instance.Health;
 
                 _revolver.SetCurrentAmmo(GameDataManager.Instance.CurrentAmmo);
-                _revolver.SetCurrentAmmo(GameDataManager.Instance.ReserveAmmo);
+                _revolver.SetReserveAmmo(GameDataManager.Instance.ReserveAmmo);
 
                 _scorpion.SetCurrentAmmo(GameDataManager.Instance.CurrentScorpionAmmo);
-                _scorpion.SetCurrentAmmo(GameDataManager.Instance.ReserveScorpionAmmo);
+                _scorpion.SetReserveAmmo(GameDataManager.Instance.ReserveScorpionAmmo);
             }
         }
 

@@ -45,6 +45,10 @@ public class EnemyBase : MonoBehaviour, IDamageable
     [SerializeField] protected DetectionVolume player_detection_volume;
     [SerializeField] protected DetectionVolume in_range_to_attack_volume;
 
+    // Sound Stuff
+    [SerializeField] protected AudioSource soundbox;
+    [SerializeField] protected AudioClip[] monster_sounds;
+
     private void Start()
     {
         player_transform_reference = GameObject.FindWithTag("Player").transform;
