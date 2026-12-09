@@ -19,7 +19,7 @@ public class ShamblerEnemy : EnemyBase
     {
         if (previous_state == enemy_states.idle_state)
         {
-            // Play bowel-emptying sfx
+            soundbox.PlayOneShot(monster_sounds[0]);
         }
         OrientTowardsPlayer();
         agent_reference.destination = player_transform_reference.position;

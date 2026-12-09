@@ -47,6 +47,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
     // Sound Stuff
     [SerializeField] protected AudioSource soundbox;
+    [SerializeField] protected AudioClip[] monster_sounds;
 
     private void Start()
     {
