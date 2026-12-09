@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/The Levels/Server and heating(oliver).unity
     guid: e8e42c25a661e8f48bb8c7992b061342
+  - enabled: 1
+    path: Assets/Scenes/The Levels/Storage(Pirre).unity
+    guid: 3a0686ced4c6db24caeb9efd382594d1
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 0971dab7311bf5147b9119c5dbc009d0, type: 3}
