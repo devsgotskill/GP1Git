@@ -44,7 +44,7 @@ public class CasterEnemy : ShamblerEnemy
                 break;
             case (enemy_states.cooldown_state):
                 sprite_animation.Play("caster_idle");
-                CoolDownBheavior();
+                CoolDownBehavior();
                 break;
         }
     }
@@ -59,8 +59,7 @@ public class CasterEnemy : ShamblerEnemy
             GameObject new_projectile = Instantiate(cast_projectile_prefab, transform.position, Quaternion.identity);
             new_projectile.GetComponent<ProjectileScript>().destination_coords = player_transform_reference.position;
             in_range_to_attack_volume.is_detecting = false;
-            countdown_timer = attack_cooldown_time;
-            current_state = enemy_states.cooldown_state;
+            TransitionState(enemy_states.cooldown_state, attack_cooldown_time);
         }
     }
 }

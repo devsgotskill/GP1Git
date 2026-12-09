@@ -9,9 +9,6 @@ using UnityEngine.UIElements;
 public class ShamblerEnemy : EnemyBase
 {
     [SerializeField] protected EnemyHitBox hit_box;
-    [SerializeField] protected float attack_time = 0.5f;
-    [SerializeField] protected float hurt_time = 0.5f;
-    [SerializeField] protected float death_anim_time = 1;
 
     private void Awake()
     {
@@ -20,6 +17,10 @@ public class ShamblerEnemy : EnemyBase
 
     public void ChaseBehavior()
     {
+        if (previous_state == enemy_states.idle_state)
+        {
+            // Play bowel-emptying sfx
+        }
         OrientTowardsPlayer();
         agent_reference.destination = player_transform_reference.position;
         agent_reference.speed = movement_speed;
@@ -28,21 +29,18 @@ public class ShamblerEnemy : EnemyBase
         if (countdown_timer <= 0) // switch to idle
         {
             player_detection_volume.is_detecting = false;
-            countdown_timer = chase_time;
-            Debug.Log("Entering Wander State");
-            current_state = enemy_states.wander_state;
+            TransitionState(enemy_states.wander_state, chase_time);
         }
 
         if (in_range_to_attack_volume.is_detecting) // switch to attack
         {
-            countdown_timer = attack_time;
-            Debug.Log("Entering Attack State");
-            current_state = enemy_states.attack_state;
+            TransitionState(enemy_states.attack_state, attack_time);
         }
     }
 
     public void AttackBehavior()
     {
+        // Play oneshot attack sound here
         agent_reference.destination = in_range_to_attack_volume.point_of_collision;
         agent_reference.speed = movement_speed * 2;
         countdown_timer -= Time.deltaTime;
@@ -51,26 +49,25 @@ public class ShamblerEnemy : EnemyBase
         if (countdown_timer <= 0) // new funky bullshit added below
         {
             hit_box.enabled = false;
-            countdown_timer = attack_cooldown_time;
-            current_state = enemy_states.cooldown_state;
+            TransitionState(enemy_states.cooldown_state, attack_cooldown_time);
         }
     }
 
     public void HurtBehavior()
     {
+        // play oneshot hurt sfx
         agent_reference.isStopped = true;
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0) // switch to chase
         {
             agent_reference.isStopped = false;
-            countdown_timer = chase_time;
-            Debug.Log("Entering Chase State");
-            current_state = enemy_states.chase_state;
+            TransitionState(enemy_states.chase_state, chase_time);
         }
     }
 
     public void DeathBehavior()
     {
+        // play oneshot death sfx
         agent_reference.velocity = Vector3.zero;
         agent_reference.isStopped = true;
         countdown_timer -= Time.deltaTime;
@@ -85,8 +82,7 @@ public class ShamblerEnemy : EnemyBase
         if (health <= 0) // bleh
         {
             agent_reference.isStopped = true;
-            countdown_timer = death_anim_time;
-            current_state = enemy_states.death_state;
+            TransitionState(enemy_states.death_state, death_anim_time);
         }
 
         if (current_state != enemy_states.hurt_state)
@@ -96,9 +92,7 @@ public class ShamblerEnemy : EnemyBase
 
         if (current_state == enemy_states.chase_state || current_state == enemy_states.wander_state)
         { // sets us into the hurt state (shit like animation or whatever) if it makes sense
-            countdown_timer = hurt_time;
-            Debug.Log("Entering Hurt State");
-            current_state = enemy_states.hurt_state;
+            TransitionState(enemy_states.hurt_state, hurt_time);
         }
     }
 
@@ -136,7 +130,7 @@ public class ShamblerEnemy : EnemyBase
                 break;
             case (enemy_states.cooldown_state):
                 sprite_animation.Play("imp_idle");
-                CoolDownBheavior();
+                CoolDownBehavior();
                 break;
         }
     }
