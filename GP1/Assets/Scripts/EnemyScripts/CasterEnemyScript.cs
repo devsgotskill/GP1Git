@@ -56,6 +56,7 @@ public class CasterEnemy : ShamblerEnemy
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0)
         {
+            // play attack sfx here
             GameObject new_projectile = Instantiate(cast_projectile_prefab, transform.position, Quaternion.identity);
             new_projectile.GetComponent<ProjectileScript>().destination_coords = player_transform_reference.position;
             in_range_to_attack_volume.is_detecting = false;
