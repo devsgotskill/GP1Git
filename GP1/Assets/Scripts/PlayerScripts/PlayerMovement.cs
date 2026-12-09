@@ -52,6 +52,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Stamina UI")]
     [SerializeField] private Slider staminaSlider;
     [SerializeField] private CanvasGroup staminaCanvasGroup;
+    [SerializeField, Range(0f, 1f)] private float visibleStaminaAlpha = 0.8f;
     [SerializeField] private float staminaFadeSpeed = 4f;
     private float currentStamina;
     private bool sprintLocked;
@@ -182,7 +183,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (staminaCanvasGroup != null)
         {
-            float targetAlpha = currentStamina < maxStamina ? 1f : 0f;
+            float targetAlpha = currentStamina < maxStamina ? visibleStaminaAlpha : 0f;
 
             staminaCanvasGroup.alpha = Mathf.MoveTowards(staminaCanvasGroup.alpha, targetAlpha, staminaFadeSpeed * Time.deltaTime);
         }

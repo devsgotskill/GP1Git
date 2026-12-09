@@ -1101,6 +1101,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1712345411}
     - target: {fileID: 4111027369964024278, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
+      propertyPath: visibleStaminaAlpha
+      value: 0.502
+      objectReference: {fileID: 0}
+    - target: {fileID: 4111027369964024278, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
       propertyPath: footstepSounds.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -1846,7 +1850,7 @@ MonoBehaviour:
   door: {fileID: 1244819143}
   triggerbox: {fileID: 1832233351}
   timer: 0
-  new_pos: 0
+  orginal_door_pos: 0
   player: {fileID: 0}
 --- !u!1 &1971619994
 GameObject:
