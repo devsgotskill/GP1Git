@@ -114,7 +114,7 @@ public class Revolver : MonoBehaviour, IWeapon
             _weaponState = WeaponState.Reloading;
     }
 
-    public void AddAmmo(int amount = 6)
+    public void AddAmmo(int amount = 12)
     {
         _extraAmmo += amount;
 

@@ -8,7 +8,8 @@ public class Menu : MonoBehaviour
 
     public void StartButton()
     {
-        SceneManager.LoadScene("Scenes/New Levels/LevelOne");
+        //SceneManager.LoadScene("Scenes/New Levels/StartingFacility (Pierre)");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     public void SettingsButton()
     {

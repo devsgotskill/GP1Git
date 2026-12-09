@@ -1457,6 +1457,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4111027369964024278, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
+      propertyPath: staminaSlider
+      value: 
+      objectReference: {fileID: 512746061}
+    - target: {fileID: 4111027369964024278, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
+      propertyPath: staminaCanvasGroup
+      value: 
+      objectReference: {fileID: 512746060}
     - target: {fileID: 4599441552425940319, guid: f3b8b2363df452d45a78979b67708d63, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -6356,6 +6364,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5492656533653489274, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 6814194595413879842, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7918883554493990411, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
       propertyPath: _player
       value: 
@@ -6375,6 +6391,22 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4852295201573487659, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
   m_PrefabInstance: {fileID: 512746057}
   m_PrefabAsset: {fileID: 0}
+--- !u!225 &512746060 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 4388426186162799981, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
+  m_PrefabInstance: {fileID: 512746057}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &512746061 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8036079295152372322, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
+  m_PrefabInstance: {fileID: 512746057}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &513285641
 PrefabInstance:
   m_ObjectHideFlags: 0

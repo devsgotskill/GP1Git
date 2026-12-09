@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu.unity
     guid: dc621b297388c2646bbc453558d307fc
   - enabled: 1
-    path: Assets/Scenes/The Levels/StartingFacility (Pierre=.unity
+    path: Assets/Scenes/The Levels/StartingFacility (Pierre).unity
     guid: beaac3c50d915af43bb28227f79263b9
   - enabled: 1
     path: Assets/Scenes/The Levels/Backroom(oliver).unity
