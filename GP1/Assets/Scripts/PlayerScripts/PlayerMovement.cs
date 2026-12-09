@@ -1,4 +1,4 @@
-
+using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -40,6 +40,23 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float sprintStepInterval = 0.3f;
     [SerializeField] private float crouchStepInterval = 0.75f;
     [SerializeField] private bool isSprinting;
+
+    [Header("Stamina Settings")]
+    [SerializeField] private float maxStamina = 100f;
+    [SerializeField] private float staminaDrainRate = 20f;
+    [SerializeField] private float walkingRegenRate = 8f;
+    [SerializeField] private float idleRegenRate = 18f;
+    [SerializeField] private float minimumSprintStamina = 20f;
+    [SerializeField] private float staminaRecoveryThreshold = 10f;
+
+    [Header("Stamina UI")]
+    [SerializeField] private Slider staminaSlider;
+    [SerializeField] private CanvasGroup staminaCanvasGroup;
+    [SerializeField] private float staminaFadeSpeed = 4f;
+    private float currentStamina;
+    private bool sprintLocked;
+    public float CurrentStamina => currentStamina;
+    public float MaxStamina => maxStamina;
 
     private float footstepTimer;
 
@@ -115,6 +132,60 @@ public class PlayerMovement : MonoBehaviour
         {
             cameraDefaultPosition = cameraTransform.localPosition;
         }
+
+        currentStamina = maxStamina;
+
+        if (staminaCanvasGroup != null)
+        {
+            staminaCanvasGroup.alpha = 0f;
+        }
+    }
+    private void HandleStamina()
+    {
+        if (isSprinting)
+        {
+            currentStamina -= staminaDrainRate * Time.deltaTime;
+            currentStamina = Mathf.Max(currentStamina, 0f);
+
+            if (currentStamina <= 0f)
+            {
+                sprintLocked = true;
+                isSprinting = false;
+            }
+        }
+        else
+        {
+            if (currentMoveVelocity.magnitude < 0.1f)
+            {
+                currentStamina += idleRegenRate * Time.deltaTime;
+            }
+            else
+            {
+                currentStamina += walkingRegenRate * Time.deltaTime;
+            }
+
+            currentStamina = Mathf.Min(currentStamina, maxStamina);
+
+            if (sprintLocked && currentStamina >= staminaRecoveryThreshold)
+            {
+                sprintLocked = false;
+            }
+        }
+    }
+    private void UpdateStaminaUI()
+    {
+        if (staminaSlider != null)
+        {
+            staminaSlider.maxValue = maxStamina;
+            staminaSlider.value = currentStamina;
+        }
+
+        if (staminaCanvasGroup != null)
+        {
+            float targetAlpha = currentStamina < maxStamina ? 1f : 0f;
+
+            staminaCanvasGroup.alpha = Mathf.MoveTowards(staminaCanvasGroup.alpha, targetAlpha, staminaFadeSpeed * Time.deltaTime);
+        }
     }
 
     private void OnEnable()
@@ -144,7 +215,8 @@ public class PlayerMovement : MonoBehaviour
     public void UpdatePlayerMovement()
     {
         HandleFootsteps();
-
+        HandleStamina();
+        UpdateStaminaUI();
         isGrounded = controller.isGrounded;
 
         if (isGrounded && velocity.y < 0)
@@ -181,7 +253,9 @@ public class PlayerMovement : MonoBehaviour
             cameraTransform.localPosition = Vector3.Lerp(cameraTransform.localPosition, targetCameraPosition, Time.deltaTime * crouchSmoothness);
         }
 
-        isSprinting = !isCrouching && inputActions.Player.Sprint.IsPressed();
+        isSprinting = !isCrouching && inputActions.Player.Sprint.IsPressed() && !sprintLocked && currentStamina > 0f;
+
+        HandleStamina();
 
         float currentSpeed;
 
