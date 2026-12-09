@@ -2392,7 +2392,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4188377803358660848, guid: 41801cee59e73c845ba7854bf331133a, type: 3}
       propertyPath: m_IncludeLayers.m_Bits
-      value: 0
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6704561505618997211, guid: 41801cee59e73c845ba7854bf331133a, type: 3}
       propertyPath: m_LocalScale.x
