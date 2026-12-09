@@ -21,6 +21,7 @@ public class EndLevelTrigger : MonoBehaviour
         }
     }
 
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player") )
@@ -33,7 +34,7 @@ public class EndLevelTrigger : MonoBehaviour
     {
         timer -= Time.deltaTime;
 
-        if (timer <= 0) { 
+        if (timer <= 0 && other.CompareTag("Player")) { 
             player.SavePlayerData();
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1); 
         }
