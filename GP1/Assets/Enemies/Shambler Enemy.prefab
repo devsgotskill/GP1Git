@@ -139,15 +139,15 @@ MonoBehaviour:
   agent_reference: {fileID: 5886735546805771618}
   sprite_animation: {fileID: 5424418382282100688}
   chase_time: 10
-  attack_cooldown_time: 0.75
+  attack_cooldown_time: 0.25
+  attack_time: 0.5
+  hurt_time: 0.5
+  death_anim_time: 1
   wander_time: 5
   wander_radius: 10
   player_detection_volume: {fileID: 3804648598120397545}
   in_range_to_attack_volume: {fileID: 5053665551654262982}
   hit_box: {fileID: 4582284244863839456}
-  attack_time: 0.5
-  hurt_time: 0.5
-  death_anim_time: 1
 --- !u!136 &3823355850008653037
 CapsuleCollider:
   m_ObjectHideFlags: 0
