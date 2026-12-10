@@ -16,7 +16,7 @@ public class Revolver : MonoBehaviour, IWeapon
     [SerializeField] private float _timeToReloadBullet = 1.0f;
     [SerializeField] private float _shotCooldownLength = 1.2f;
     [SerializeField] private int _shotDamage = 10;
-    //[SerializeField] private Animator _gunAnimation;
+    [SerializeField] private Animator _reAnimator;
 
     private float _elapsedTimeReloading = 0.0f;
     private float _elapsedTimeCoolingDownShot = 0.0f;
@@ -31,7 +31,7 @@ public class Revolver : MonoBehaviour, IWeapon
     {
         // this needs to be set as initialize potentially, or just set this in the variables above.
         _currentAmmo = _maxAmmo;
-        //_gunAnimation = GetComponent<Animator>();
+        _reAnimator = GetComponent<Animator>();
     }
 
     public int CurrentAmmo()
@@ -81,11 +81,11 @@ public class Revolver : MonoBehaviour, IWeapon
         }
 
         if (_weaponState != WeaponState.ReadyToFire || _currentAmmo == 0)
-            return;
-
-        //_gunAnimation.SetTrigger("boom");
+            return;        
 
         FearManager.Instance.TriggerRevolverRecoil();
+
+        _reAnimator.SetTrigger("ReShoot");
 
         RectTransform crosshairRect = FearManager.Instance.GetCrosshair().GetComponent<RectTransform>();
 
@@ -103,7 +103,7 @@ public class Revolver : MonoBehaviour, IWeapon
 
         _currentAmmo--;
 
-        //_gunAnimation.SetTrigger("idle");
+        _reAnimator.SetTrigger("Reidle");
 
         _weaponState = WeaponState.ShotCooldown;
     }
@@ -112,6 +112,23 @@ public class Revolver : MonoBehaviour, IWeapon
     {
         if (_currentAmmo != _maxAmmo && _extraAmmo > 0)
             _weaponState = WeaponState.Reloading;
+
+        if (_weaponState == WeaponState.Reloading)
+        {
+            _reAnimator.SetTrigger("ReReload");
+        }
+        if (_extraAmmo == 0)
+        {
+            _reAnimator.SetBool("ReReloadable", false);
+        }
+        else if (_currentAmmo == _maxAmmo)
+        {
+            _reAnimator.SetBool("ReReloadable", false);
+        }
+        else
+        {
+            _reAnimator.SetBool("ReReloadable", true);
+        }
     }
 
     public void AddAmmo(int amount = 12)
@@ -127,6 +144,7 @@ public class Revolver : MonoBehaviour, IWeapon
         {
             if (_extraAmmo == 0)
             {
+                _reAnimator.SetTrigger("Reidle");
                 _weaponState = WeaponState.ReadyToFire;
                 return;
             }
@@ -138,6 +156,7 @@ public class Revolver : MonoBehaviour, IWeapon
 
                 && _currentAmmo < _maxAmmo)
             {
+                
                 _elapsedTimeReloading = 0.0f;
                 _currentAmmo++;
                 _extraAmmo--;
@@ -146,6 +165,7 @@ public class Revolver : MonoBehaviour, IWeapon
 
             {
                 _weaponState = WeaponState.ReadyToFire;
+                _reAnimator.SetTrigger("Reidle");
             }
         }
         else if (_weaponState == WeaponState.ShotCooldown)
@@ -155,6 +175,7 @@ public class Revolver : MonoBehaviour, IWeapon
             if (_elapsedTimeCoolingDownShot > _shotCooldownLength)
             {
                 _weaponState = WeaponState.ReadyToFire;
+                _reAnimator.SetTrigger("Reidle");
                 _elapsedTimeCoolingDownShot = 0.0f;
             }
         }
