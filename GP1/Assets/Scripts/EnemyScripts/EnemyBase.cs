@@ -301,7 +301,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
         {
             Vector3 next_position = SetWanderDestination(transform.position, wander_radius, -1);
             agent_reference.SetDestination(next_position);
-            transform.LookAt(next_position);
+            transform.LookAt(next_position.normalized);
             countdown_timer = wander_time;
         }
 
