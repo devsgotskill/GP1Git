@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: c367f8f58bb9af8438fef6989f9a1eb9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8470124463027122810
+    second: Caster_Anims_(idle_+_Walk_Anim)_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_0
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 814
+        width: 70
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72f31e825deb8570800000000000000
+      internalID: 8470124463027122810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_1
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 814
+        width: 54
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 692bd724af0028948856474ea6d8ffe9
+      internalID: -584909690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_2
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 814
+        width: 39
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2902d1c212137b844af6c9400476fb01
+      internalID: -652351697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_3
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 814
+        width: 47
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 153154b458f9789498a894a1fba11f9b
+      internalID: -71236926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_4
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 814
+        width: 70
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d505aa5c284cc12469c884541891d7f1
+      internalID: -1451712940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_5
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 814
+        width: 59
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419e145980e4d1e41bdc5996149ea336
+      internalID: 588845960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_6
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 814
+        width: 39
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb229fbee95d1af44bcb9f3fe11c681b
+      internalID: 673376098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_7
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 814
+        width: 52
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49cc1826d7d71054ea2beeb987e14f9a
+      internalID: 1152450039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_8
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 667
+        width: 70
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 272274ae581df0e4dbc4ce9e9227b5d7
+      internalID: -1177754865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_9
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 668
+        width: 65
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87d905f85d5353d4ba4a679dd091c755
+      internalID: 1056591959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_10
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 667
+        width: 56
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ee1b13befc0bec4fb361b777c12db58
+      internalID: 267009480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_11
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 668
+        width: 48
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22230b0e438720d41aab448e130eca04
+      internalID: -1994778086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 668
+        width: 70
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cb2a43e2bf9bad44b91846132b301af
+      internalID: 1769635512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_13
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 668
+        width: 62
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31dfea56a9ab4e04b96daf87114687ad
+      internalID: -1031376645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_14
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 668
+        width: 53
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f74058d936657249aca07cca6f5d6e7
+      internalID: 421901150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_15
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 667
+        width: 50
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d723c066b77d94d4eaf4bf9db9ef3356
+      internalID: -1083403489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_16
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 521
+        width: 70
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb92410de0f6a44d970e7b77473fb82
+      internalID: 170213559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_17
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 521
+        width: 54
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3e8173d4d0060f48a1b1aa0097b5e9e
+      internalID: 1740442571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_18
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 521
+        width: 39
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e04edce3e29570489711d1f9955776d
+      internalID: 247565061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_19
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 521
+        width: 50
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb23ca7a18c8c3940b122a86047c7a5b
+      internalID: -416364401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_20
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 521
+        width: 70
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d949ec4eb96e5b4ab4491c5c94e22dc
+      internalID: 751586629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_21
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 521
+        width: 59
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35609132a78f7dd4e8b5beb93cf0a31a
+      internalID: -2055688072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_22
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 521
+        width: 39
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c0e853575eb3314da98702136cb921c
+      internalID: 1963452417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_23
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 521
+        width: 51
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58fb9cc6cef83704081419484eb9e5a4
+      internalID: 1183728977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_24
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 374
+        width: 70
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 624f3f86a7131ac45be8a820f483ffb4
+      internalID: 76177842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_25
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 375
+        width: 54
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52aa87d396459bc429072723a7de9602
+      internalID: -504931384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_26
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 374
+        width: 59
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf73f8174fde6d04b93e43e60e2386d7
+      internalID: 1147422215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_27
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 375
+        width: 73
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6800968cd25b3554d99e232e40a5382d
+      internalID: -1226377258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_28
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 375
+        width: 70
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f93e6849522303e40a5ced51eda1cea1
+      internalID: 411170776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_29
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 375
+        width: 59
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4961f59faf9eca94f8d09f4cb08e051d
+      internalID: 1089018206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_30
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 375
+        width: 56
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8744df19939f85b4c9b963a75f9b48b5
+      internalID: -597792120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_31
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 375
+        width: 65
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61dcb4b9f0aec6e459d5b3f9409a4578
+      internalID: -1784848084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_32
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 228
+        width: 70
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0176cd780d6e8f045adbbcf0f37aabe0
+      internalID: -1565606690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_33
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 228
+        width: 54
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40aee3108c98fa847b17e666d3ed9b4a
+      internalID: -769161598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_34
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 227
+        width: 39
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2133929153046f2499d2ee9d6fb280b9
+      internalID: -1662516428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_35
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 228
+        width: 47
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72b7ef8d7b2f0444893bad77742a8c68
+      internalID: 1923574707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_36
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 228
+        width: 70
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 379678e0d176a4145b404af58f6ebf54
+      internalID: -1139773325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_37
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 228
+        width: 59
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03387cc2499a09f46a5df4dcc36b7047
+      internalID: -371073098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_38
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 225
+        width: 39
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a53d16c33943444092240e11df4f6d3
+      internalID: -1407950606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Caster_Anims_(idle_+_Walk_Anim)_39
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 228
+        width: 52
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a677d9f40fcbf6241875236a2d6964f5
+      internalID: 42349757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e2855bed2ff75d240a0569f38c2977c0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Caster_Anims_(idle_+_Walk_Anim)_0: 8470124463027122810
+      Caster_Anims_(idle_+_Walk_Anim)_1: -584909690
+      Caster_Anims_(idle_+_Walk_Anim)_10: 267009480
+      Caster_Anims_(idle_+_Walk_Anim)_11: -1994778086
+      Caster_Anims_(idle_+_Walk_Anim)_12: 1769635512
+      Caster_Anims_(idle_+_Walk_Anim)_13: -1031376645
+      Caster_Anims_(idle_+_Walk_Anim)_14: 421901150
+      Caster_Anims_(idle_+_Walk_Anim)_15: -1083403489
+      Caster_Anims_(idle_+_Walk_Anim)_16: 170213559
+      Caster_Anims_(idle_+_Walk_Anim)_17: 1740442571
+      Caster_Anims_(idle_+_Walk_Anim)_18: 247565061
+      Caster_Anims_(idle_+_Walk_Anim)_19: -416364401
+      Caster_Anims_(idle_+_Walk_Anim)_2: -652351697
+      Caster_Anims_(idle_+_Walk_Anim)_20: 751586629
+      Caster_Anims_(idle_+_Walk_Anim)_21: -2055688072
+      Caster_Anims_(idle_+_Walk_Anim)_22: 1963452417
+      Caster_Anims_(idle_+_Walk_Anim)_23: 1183728977
+      Caster_Anims_(idle_+_Walk_Anim)_24: 76177842
+      Caster_Anims_(idle_+_Walk_Anim)_25: -504931384
+      Caster_Anims_(idle_+_Walk_Anim)_26: 1147422215
+      Caster_Anims_(idle_+_Walk_Anim)_27: -1226377258
+      Caster_Anims_(idle_+_Walk_Anim)_28: 411170776
+      Caster_Anims_(idle_+_Walk_Anim)_29: 1089018206
+      Caster_Anims_(idle_+_Walk_Anim)_3: -71236926
+      Caster_Anims_(idle_+_Walk_Anim)_30: -597792120
+      Caster_Anims_(idle_+_Walk_Anim)_31: -1784848084
+      Caster_Anims_(idle_+_Walk_Anim)_32: -1565606690
+      Caster_Anims_(idle_+_Walk_Anim)_33: -769161598
+      Caster_Anims_(idle_+_Walk_Anim)_34: -1662516428
+      Caster_Anims_(idle_+_Walk_Anim)_35: 1923574707
+      Caster_Anims_(idle_+_Walk_Anim)_36: -1139773325
+      Caster_Anims_(idle_+_Walk_Anim)_37: -371073098
+      Caster_Anims_(idle_+_Walk_Anim)_38: -1407950606
+      Caster_Anims_(idle_+_Walk_Anim)_39: 42349757
+      Caster_Anims_(idle_+_Walk_Anim)_4: -1451712940
+      Caster_Anims_(idle_+_Walk_Anim)_5: 588845960
+      Caster_Anims_(idle_+_Walk_Anim)_6: 673376098
+      Caster_Anims_(idle_+_Walk_Anim)_7: 1152450039
+      Caster_Anims_(idle_+_Walk_Anim)_8: -1177754865
+      Caster_Anims_(idle_+_Walk_Anim)_9: 1056591959
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

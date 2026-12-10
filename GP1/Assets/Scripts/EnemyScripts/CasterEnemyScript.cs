@@ -43,7 +43,7 @@ public class CasterEnemy : ShamblerEnemy
                 DeathBehavior();
                 break;
             case (enemy_states.cooldown_state):
-                sprite_animation.Play("caster_idle");
+                sprite_animation.Play("caster_cooldown");
                 CoolDownBehavior();
                 break;
         }
