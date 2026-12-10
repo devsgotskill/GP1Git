@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class SlidingAutoDoor : MonoBehaviour
@@ -23,6 +24,30 @@ public class SlidingAutoDoor : MonoBehaviour
     private float _elapsedTime, _timeToOpen;
 
 
+    private void OnEnable()
+    {
+        Register();
+    }
+    private IEnumerator RetryRegistration()
+    {
+        yield return null;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.AddAutoDoor(this);
+    }
+
+    private void Register()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.AddAutoDoor(this);
+        }
+        else
+        {
+            StartCoroutine(RetryRegistration());
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -40,8 +65,7 @@ public class SlidingAutoDoor : MonoBehaviour
         _timeToOpen = 0.5f;
     }
 
-    // Update is called once per frame
-    void Update()
+    public virtual void UpdateAutoDoor()
     {
         if (_state == DoorState.Opening || _state == DoorState.Closing)
             _elapsedTime += Time.deltaTime;

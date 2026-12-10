@@ -9,6 +9,7 @@ public class PlayingState : State
     [SerializeField] private EndLevelTrigger end_level_trigger;
     private List<EnemyBase> _enemies = new List<EnemyBase>();
     private List<ProjectileScript> _projectiles = new List<ProjectileScript>();
+    private List<SlidingAutoDoor> _autoDoors = new List<SlidingAutoDoor>();
     [SerializeField] private Player _player;
     [SerializeField] private PlayerMovement _playerMovement;
     [SerializeField] private Look _look;
@@ -53,6 +54,11 @@ public class PlayingState : State
         _enemies.Add(enemy);
     }
 
+    public void AddAutoDoor(SlidingAutoDoor autoDoor)
+    {
+        _autoDoors.Add(autoDoor);
+    }
+
 
     public override void UpdateState()
     {
@@ -60,6 +66,9 @@ public class PlayingState : State
 
         _player.UpdatePlayer();
         _playerMovement.UpdatePlayerMovement();
+
+        foreach (var autoDoor  in _autoDoors)
+            autoDoor.UpdateAutoDoor();
 
         for (int i = _enemies.Count - 1; i >= 0; i--)
         {

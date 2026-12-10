@@ -23,6 +23,11 @@ public class GameManager : StateMachine
         PlayingState playingState = (PlayingState)GetState<PlayingState>();
         playingState.AddProjectile(projectile);
     }
+    public void AddAutoDoor(SlidingAutoDoor autoDoor)
+    {
+        PlayingState playingState = (PlayingState)GetState<PlayingState>();
+        playingState.AddAutoDoor(autoDoor);
+    }
 
     void Start()
     {
