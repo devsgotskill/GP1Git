@@ -167,7 +167,7 @@ public class Player : MonoBehaviour, IDamageable
 
         if (_health <= 0)
         {
-            SceneManager.LoadScene("Scenes/Menu");
+            SceneManager.LoadScene("Scenes/LoseScreen");
             return;
         }
 

@@ -12,9 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/The Levels/StartingFacility (Pierre).unity
     guid: beaac3c50d915af43bb28227f79263b9
   - enabled: 1
-    path: Assets/Scenes/The Levels/Backroom(oliver).unity
-    guid: ac80197779d5223479d82d1ac1f4a788
-  - enabled: 1
     path: Assets/Scenes/The Levels/GreaterFacility (Pierre).unity
     guid: e730678c2e9b908429d451ecb5ab22d9
   - enabled: 1
@@ -23,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/The Levels/Warehouse (Pierre).unity
     guid: 3a0686ced4c6db24caeb9efd382594d1
+  - enabled: 1
+    path: Assets/Scenes/WinScreen.unity
+    guid: cc79da1e45670174fa37467707c55d70
+  - enabled: 1
+    path: Assets/Scenes/LoseScreen.unity
+    guid: ba7caff4a0097e34db637afdfe543e6d
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 0971dab7311bf5147b9119c5dbc009d0, type: 3}

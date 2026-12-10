@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasterEnemy
   movement_speed: 2
-  health: 20
+  health: 30
   attack_damage: 2
   inflict_fear: 0
   agent_reference: {fileID: 1060573574515331957}
@@ -173,7 +173,7 @@ MonoBehaviour:
   chase_time: 10
   attack_cooldown_time: 2
   attack_time: 1
-  hurt_time: 1.5
+  hurt_time: 0.5
   death_anim_time: 0.45
   wander_time: 5
   wander_radius: 10

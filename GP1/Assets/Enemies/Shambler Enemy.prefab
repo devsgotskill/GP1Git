@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82fa0e5f118b0fb46849b49a06378657, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestEnemy
-  movement_speed: 5
+  movement_speed: 2
   health: 30
   attack_damage: 1
   inflict_fear: 0
@@ -142,7 +142,7 @@ MonoBehaviour:
   chase_time: 10
   attack_cooldown_time: 2
   attack_time: 1
-  hurt_time: 1.5
+  hurt_time: 0.5
   death_anim_time: 0.45
   wander_time: 5
   wander_radius: 10
@@ -180,10 +180,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
+  m_Radius: 0.65
+  m_Height: 2.74
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.34, z: 0}
 --- !u!114 &601090718263663259
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -460,7 +460,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 020f04b3bed3c7a4cb7b78be141af056, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitBox
-  damage_amount: 20
+  damage_amount: 15
 --- !u!1 &8593143006362625277
 GameObject:
   m_ObjectHideFlags: 0

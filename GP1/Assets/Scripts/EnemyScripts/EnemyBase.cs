@@ -332,6 +332,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
     protected void CoolDownBehavior()
     {
+
         countdown_timer -= Time.deltaTime;
         agent_reference.velocity = Vector3.zero;
 

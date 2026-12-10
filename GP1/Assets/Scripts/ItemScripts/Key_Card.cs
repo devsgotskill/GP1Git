@@ -19,4 +19,8 @@ public class KeyCard : MonoBehaviour
     {
         keycard_acquired = false;
     }
+    private void Update()
+    {
+        transform.Rotate(Vector3.forward, 100 * Time.deltaTime);
+    }
 }

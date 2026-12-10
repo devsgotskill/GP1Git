@@ -39,11 +39,10 @@ public class ShamblerEnemy : EnemyBase
         agent_reference.destination = in_range_to_attack_volume.point_of_collision;
         agent_reference.speed = movement_speed * 2;
         countdown_timer -= Time.deltaTime;
-        hit_box.enabled = true;
 
         if (countdown_timer <= 0) // new funky bullshit added below
         {
-            hit_box.enabled = false;
+            hit_box.enabled = true;
             TransitionState(enemy_states.cooldown_state, attack_cooldown_time);
         }
     }
@@ -78,15 +77,16 @@ public class ShamblerEnemy : EnemyBase
             TransitionState(enemy_states.death_state, death_anim_time);
         }
 
-        if (current_state != enemy_states.hurt_state)
+        /*if (current_state != enemy_states.hurt_state)
         { // ensures that you can't spam fire to kill the enemy while it's already being hurt
             base.TakeDamage(damage);
-        }
+        }*/
 
         if (current_state == enemy_states.chase_state || current_state == enemy_states.wander_state || current_state == enemy_states.cooldown_state )
         { // sets us into the hurt state (shit like animation or whatever) if it makes sense
             TransitionState(enemy_states.hurt_state, hurt_time);
         }
+        base.TakeDamage(damage);
     }
 
     public override void UpdateEnemy()
@@ -122,6 +122,7 @@ public class ShamblerEnemy : EnemyBase
                 DeathBehavior();
                 break;
             case (enemy_states.cooldown_state):
+                hit_box.enabled = true;
                 sprite_animation.Play("shambler_idle");
                 CoolDownBehavior();
                 break;
