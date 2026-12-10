@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Scorpion : MonoBehaviour, IWeapon
 {
+    private Player _player;
     private enum WeaponState
     {
         ReadyToFire,
@@ -58,6 +59,7 @@ public class Scorpion : MonoBehaviour, IWeapon
     {
         // this needs to be set as initialize potentially, or just set this in the variables above.
         _skAnimation = GetComponent<Animator>();
+        _player = GetComponentInParent<Player>();
     }
 
     public int CurrentAmmo()
@@ -87,6 +89,7 @@ public class Scorpion : MonoBehaviour, IWeapon
             return;
 
         _skAnimation.SetTrigger("SkShoot");
+        _player.PlayScorpionShootSound();
 
         FearManager.Instance.TriggerScorpionRecoil();
 

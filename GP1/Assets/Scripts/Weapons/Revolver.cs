@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Revolver : MonoBehaviour, IWeapon
 {
+    private Player _player;
+
     private enum WeaponState
     {
         ReadyToFire,
@@ -32,6 +34,7 @@ public class Revolver : MonoBehaviour, IWeapon
         // this needs to be set as initialize potentially, or just set this in the variables above.
         _currentAmmo = _maxAmmo;
         _reAnimator = GetComponent<Animator>();
+        _player = GetComponentInParent<Player>();
     }
 
     public int CurrentAmmo()
@@ -84,6 +87,7 @@ public class Revolver : MonoBehaviour, IWeapon
             return;        
 
         FearManager.Instance.TriggerRevolverRecoil();
+        _player.PlayRevolverShootSound();
 
         _reAnimator.SetTrigger("ReShoot");
 
@@ -177,6 +181,8 @@ public class Revolver : MonoBehaviour, IWeapon
                 _weaponState = WeaponState.ReadyToFire;
                 _reAnimator.SetTrigger("Reidle");
                 _elapsedTimeCoolingDownShot = 0.0f;
+
+                _player.PlayRevolverCockSound();
             }
         }
     }

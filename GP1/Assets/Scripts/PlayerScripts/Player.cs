@@ -28,7 +28,28 @@ public class Player : MonoBehaviour, IDamageable
 
     private PlayerInputActions _inputActions;
     private PlayerMovement _playerMovement;
-    private bool _hasScorpion;
+    private bool HasScorpionUnlocked => GameDataManager.Instance != null && GameDataManager.Instance.HasScorpion;
+
+    [Header("Weapon Audio")]
+    [SerializeField] private AudioSource weaponAudioSource;
+    [SerializeField] private AudioClip revolverShootSound;
+    [SerializeField] private AudioClip revolverCockSound;
+    [SerializeField] private AudioClip scorpionShootSound;
+
+    public void PlayRevolverShootSound()
+    {
+        weaponAudioSource.PlayOneShot(revolverShootSound);
+    }
+
+    public void PlayRevolverCockSound()
+    {
+        weaponAudioSource.PlayOneShot(revolverCockSound);
+    }
+
+    public void PlayScorpionShootSound()
+    {
+        weaponAudioSource.PlayOneShot(scorpionShootSound);
+    }
 
     private void Awake()
     {
@@ -43,7 +64,6 @@ public class Player : MonoBehaviour, IDamageable
 
         if (GameDataManager.Instance != null)
         {
-            _hasScorpion = GameDataManager.Instance.HasScorpion;
 
             if (GameDataManager.Instance.HasSavedData())
             {
@@ -62,15 +82,24 @@ public class Player : MonoBehaviour, IDamageable
 
         _currentWeapon = _revolver;
 
-        Debug.Log("Player initialized. Has Scorpion: " + _hasScorpion);
+        Debug.Log("Player initialized. Has Scorpion: " + HasScorpionUnlocked);
     }
 
     private void Start()
     {
-        if (!GameDataManager.Instance.HasSavedData())
+        if (GameDataManager.Instance != null)
         {
-            SavePlayerData();
+
+            if (!GameDataManager.Instance.HasSavedData())
+            {
+                SavePlayerData();
+            }
         }
+
+        RevolverSkin.enabled = true;
+        SkorpionSkin.enabled = false;
+
+        Debug.Log("Player initialized. Has Scorpion: " + HasScorpionUnlocked);
     }
 
     private void OnEnable()
@@ -95,9 +124,9 @@ public class Player : MonoBehaviour, IDamageable
 
         if (_inputActions.Player.SwitchScorpion.WasPressedThisFrame())
         {
-            Debug.Log("Scorpion switch pressed. Ownership: " + _hasScorpion);
+            Debug.Log("Scorpion switch pressed. Ownership: " + HasScorpionUnlocked);
 
-            if (_hasScorpion)
+            if (HasScorpionUnlocked)
             {
                 _currentWeapon = _scorpion;
                 RevolverSkin.enabled = false;
@@ -160,19 +189,17 @@ public class Player : MonoBehaviour, IDamageable
 
     public void UnlockScorpion()
     {
-        _hasScorpion = true;
         GameDataManager.Instance.UnlockScorpion();
 
         _scorpion.SetCurrentAmmo(30);
         _scorpion.SetReserveAmmo(60);
 
         Debug.Log("Scorpion unlocked!");
-        Debug.Log("Has Scorpion: " + _hasScorpion);
     }
 
     public bool HasScorpion()
     {
-        return _hasScorpion;
+        return HasScorpionUnlocked;
     }
 
     public void AddBattery()
@@ -184,12 +211,11 @@ public class Player : MonoBehaviour, IDamageable
     {
         _revolver.AddAmmo();
 
-        if (_hasScorpion)
+        if (HasScorpionUnlocked)
         {
             _scorpion.AddAmmo();
         }
     }
-
     public void AddScorpionAmmo()
     {
     }

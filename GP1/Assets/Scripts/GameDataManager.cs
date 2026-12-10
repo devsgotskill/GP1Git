@@ -28,6 +28,7 @@ public class GameDataManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+
     public void SavePlayerData(
         int health,
         int currentAmmo,
@@ -48,9 +49,16 @@ public class GameDataManager : MonoBehaviour
     {
         return hasSavedData;
     }
-
+    public bool ScorpionUnlocked
+    {
+        get { return HasScorpion; }
+    }
     public void UnlockScorpion()
     {
         HasScorpion = true;
+    }
+    public void LockScorpion()
+    {
+        HasScorpion = false;
     }
 }
