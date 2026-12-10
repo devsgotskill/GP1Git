@@ -23,8 +23,8 @@ public class Player : MonoBehaviour, IDamageable
     [SerializeField] private Flashlight _flashlight;
     [SerializeField] private GameObject _vignetteVolume;
 
-    public Image Revolversprite;
-    public Image Skorpionsprite;
+    public SkinnedMeshRenderer RevolverSkin;
+    public SkinnedMeshRenderer SkorpionSkin;
 
     private PlayerInputActions _inputActions;
     private PlayerMovement _playerMovement;
@@ -88,8 +88,8 @@ public class Player : MonoBehaviour, IDamageable
         if (_inputActions.Player.SwitchRevolver.WasPressedThisFrame())
         {
             _currentWeapon = _revolver;
-            Revolversprite.enabled = true;
-            Skorpionsprite.enabled = false;
+            RevolverSkin.enabled = true;
+            SkorpionSkin.enabled = false;
             Debug.Log("Switched to Revolver");
         }
 
@@ -100,8 +100,8 @@ public class Player : MonoBehaviour, IDamageable
             if (_hasScorpion)
             {
                 _currentWeapon = _scorpion;
-                Revolversprite.enabled = false;
-                Skorpionsprite.enabled = true;
+                RevolverSkin.enabled = false;
+                SkorpionSkin.enabled = true;
                 Debug.Log("Switched to Scorpion");
             }
             else

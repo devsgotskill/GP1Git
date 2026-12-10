@@ -1,0 +1,15 @@
+{
+  "material": "Sk Wood",
+  "generator": "Blender 5.0.1 / Mat-Baker",
+  "resolution": 2048,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Sk_Wood_BaseColor.png",
+    "normal": "Sk_Wood_Normal.png",
+    "roughness": "Sk_Wood_Roughness.png",
+    "metallic": "Sk_Wood_Metallic.png"
+  },
+  "ior": 1.5
+}

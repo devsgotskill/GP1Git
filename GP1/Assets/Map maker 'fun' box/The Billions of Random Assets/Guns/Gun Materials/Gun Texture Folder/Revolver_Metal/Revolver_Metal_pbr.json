@@ -1,0 +1,15 @@
+{
+  "material": "Revolver Metal",
+  "generator": "Blender 5.0.1 / Mat-Baker",
+  "resolution": 1024,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Revolver_Metal_BaseColor.png",
+    "normal": "Revolver_Metal_Normal.png",
+    "roughness": "Revolver_Metal_Roughness.png",
+    "metallic": "Revolver_Metal_Metallic.png"
+  },
+  "ior": 1.5
+}

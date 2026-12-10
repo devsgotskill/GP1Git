@@ -1,0 +1,15 @@
+{
+  "material": "Sk Metal",
+  "generator": "Blender 5.0.1 / Mat-Baker",
+  "resolution": 1024,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "Sk_Metal_BaseColor.png",
+    "normal": "Sk_Metal_Normal.png",
+    "roughness": "Sk_Metal_Roughness.png",
+    "metallic": "Sk_Metal_Metallic.png"
+  },
+  "ior": 1.5
+}

@@ -1,3 +1,4 @@
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Scorpion : MonoBehaviour, IWeapon
@@ -16,7 +17,7 @@ public class Scorpion : MonoBehaviour, IWeapon
     [SerializeField] private float _timeToReloadMagazine = 3.0f;
     [SerializeField] private float _shotCooldownLength = 0.07f;
     [SerializeField] private int _shotDamage = 5;
-    //[SerializeField] private Animator _skAnimation;
+    [SerializeField] private Animator _skAnimation;
     private float _elapsedTimeReloading = 0.0f;
     private float _elapsedTimeCoolingDownShot = 0.0f;
     private WeaponState _weaponState = WeaponState.ReadyToFire;
@@ -56,7 +57,7 @@ public class Scorpion : MonoBehaviour, IWeapon
     void Start()
     {
         // this needs to be set as initialize potentially, or just set this in the variables above.
-        //_skAnimation = GetComponent<Animator>();
+        _skAnimation = GetComponent<Animator>();
     }
 
     public int CurrentAmmo()
@@ -85,7 +86,7 @@ public class Scorpion : MonoBehaviour, IWeapon
         if (!(_weaponState == WeaponState.ReadyToFire) || _currentAmmo == 0)
             return;
 
-        //_skAnimation.SetTrigger("Skboom");
+        _skAnimation.SetTrigger("SkShoot");
 
         FearManager.Instance.TriggerScorpionRecoil();
 
@@ -106,15 +107,23 @@ public class Scorpion : MonoBehaviour, IWeapon
 
         _currentAmmo--;
 
-        //_skAnimation.SetTrigger("Skidle");
-
         _weaponState = WeaponState.ShotCooldown;
+        _skAnimation.SetTrigger("Skidle");
     }
 
     public void Reload()
     {
         if (_currentAmmo != _maxAmmo)
-            _weaponState = WeaponState.Reloading;
+        _skAnimation.SetTrigger("SkReload");
+        _weaponState = WeaponState.Reloading;
+        if (_extraAmmo == 0)
+        {
+            _skAnimation.SetBool("SkReloadable", false);
+        }
+        else
+        {
+            _skAnimation.SetBool("SkReloadable", true);
+        }
     }
 
     public void AddAmmo(int amount = 30)
@@ -130,33 +139,36 @@ public class Scorpion : MonoBehaviour, IWeapon
         {
             if (_extraAmmo == 0)
             {
+                _skAnimation.SetTrigger("Skidle");
                 _weaponState = WeaponState.ReadyToFire;
+
                 return;
             }
-
             _elapsedTimeReloading += Time.deltaTime;
 
             if (_elapsedTimeReloading > _timeToReloadMagazine + FearManager.Instance.RevolverReloadOffset()
                 && _currentAmmo < _maxAmmo)
             {
                 _elapsedTimeReloading = 0.0f;
-
+                _skAnimation.SetTrigger("Skidle");
                 int bulletsToAdd = _maxAmmo - _currentAmmo;
 
                 if (bulletsToAdd <= _extraAmmo)
                 {
                     _currentAmmo += bulletsToAdd;
                     _extraAmmo -= bulletsToAdd;
+                    _skAnimation.SetTrigger("Skidle");
                 }
                 else
                 {
                     _currentAmmo += _extraAmmo;
                     _extraAmmo = 0;
                 }
+                
             }
 
             else if (_currentAmmo == _maxAmmo)
-                _weaponState = WeaponState.ReadyToFire;
+            _weaponState = WeaponState.ReadyToFire;
         }
         else if (_weaponState == WeaponState.ShotCooldown)
         {
@@ -165,6 +177,7 @@ public class Scorpion : MonoBehaviour, IWeapon
             {
                 _weaponState = WeaponState.ReadyToFire;
                 _elapsedTimeCoolingDownShot = 0.0f;
+                _skAnimation.SetTrigger("Skidle");
             }
         }
     }
