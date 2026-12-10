@@ -1,10 +1,12 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 // Script created by: Damian Zuniga
 public class CasterEnemy : ShamblerEnemy
 {
-    public GameObject cast_projectile_prefab;
+    [SerializeField] private GameObject cast_projectile_prefab;
+    [SerializeField] private Transform position_to_spawn_projectile;
 
     private void Awake()
     {
@@ -57,7 +59,7 @@ public class CasterEnemy : ShamblerEnemy
         if (countdown_timer <= 0)
         {
             // play attack sfx here
-            GameObject new_projectile = Instantiate(cast_projectile_prefab, transform.position, Quaternion.identity);
+            GameObject new_projectile = Instantiate(cast_projectile_prefab, position_to_spawn_projectile.position, Quaternion.identity);
             new_projectile.GetComponent<ProjectileScript>().destination_coords = player_transform_reference.position;
             in_range_to_attack_volume.is_detecting = false;
             TransitionState(enemy_states.cooldown_state, attack_cooldown_time);
