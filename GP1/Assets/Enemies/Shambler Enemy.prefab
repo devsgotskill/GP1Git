@@ -33,7 +33,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.1349165, y: 1.22, z: -14.469818}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7020954053978337863}
   - {fileID: 6011521177394933279}
@@ -140,23 +140,22 @@ MonoBehaviour:
   agent_reference: {fileID: 5886735546805771618}
   sprite_animation: {fileID: 5424418382282100688}
   chase_time: 10
-  attack_cooldown_time: 0.25
-  attack_time: 0.5
+  attack_cooldown_time: 0.5
+  attack_time: 1
   hurt_time: 0.5
   death_anim_time: 1
   wander_time: 5
   wander_radius: 10
   player_detection_volume: {fileID: 3804648598120397545}
   in_range_to_attack_volume: {fileID: 5053665551654262982}
-  soundbox: {fileID: 3230763297319021463}
-  monster_sounds:
-  - {fileID: 8300000, guid: c2dd1d0a3255da848a7ed613c4eee17e, type: 3}
-  - {fileID: 8300000, guid: 311eb80d19458614c9a333919d5c3a7e, type: 3}
-  - {fileID: 8300000, guid: dded5bc6bd0de2f48b00535fcd39d9f1, type: 3}
-  - {fileID: 8300000, guid: 04bd6aad542a34b41a3ea44aaabf0e9f, type: 3}
-  - {fileID: 8300000, guid: 6b39f6037f5971d4dae4c3344b9955ba, type: 3}
-  - {fileID: 8300000, guid: 98fec313ba7095e4a9a4938c41140dcd, type: 3}
-  - {fileID: 8300000, guid: e2e8624c4772e1648a19507da0ae4413, type: 3}
+  randomSounds: []
+  minRandomSoundDelay: 4
+  maxRandomSoundDelay: 30
+  chaseSounds: []
+  attackSound: {fileID: 0}
+  hurtSound: {fileID: 0}
+  deathSound: {fileID: 0}
+  hasPlayedChaseSound: 0
   hit_box: {fileID: 4582284244863839456}
 --- !u!136 &3823355850008653037
 CapsuleCollider:
@@ -223,9 +222,9 @@ Transform:
   m_GameObject: {fileID: 2414729170722767523}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.074128866, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8856345603560785}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -278,12 +277,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1155758701206092868, guid: d00cbcd19fa709c4a97e40e51d784c76, type: 3}
+  m_Sprite: {fileID: -5985809389716936119, guid: 31ac7825016cb284f9d16bc6db10602e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.41, y: 0.57}
+  m_Size: {x: 0.7, y: 1.13}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -310,7 +309,7 @@ Animator:
   m_GameObject: {fileID: 2414729170722767523}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 005fbccd8ea34ee42bf148eb75aaaf06, type: 2}
+  m_Controller: {fileID: 9100000, guid: 657fee859499588468dd72f51d770a1b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -586,10 +585,5 @@ PrefabInstance:
 --- !u!4 &770266565461788462 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4690942556563319497, guid: 29e5f2d2872bbd04c95be8b2e10572f6, type: 3}
-  m_PrefabInstance: {fileID: 5451917664363343335}
-  m_PrefabAsset: {fileID: 0}
---- !u!82 &3230763297319021463 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 7457081515140974192, guid: 29e5f2d2872bbd04c95be8b2e10572f6, type: 3}
   m_PrefabInstance: {fileID: 5451917664363343335}
   m_PrefabAsset: {fileID: 0}

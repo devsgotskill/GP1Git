@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 956a536ac2cedd448b4d17a30eb79a60
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3261216220576951485
+    second: Death_Anim_Shambler (1)_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 398
+        width: 70
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 343d4c44025ddb2d0800000000000000
+      internalID: -3261216220576951485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_1
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 398
+        width: 65
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68b878876c384574eada68d5cc163621
+      internalID: -1481762110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_2
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 398
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19d53a04bc868e24ab37b6a4c7efada6
+      internalID: 443794472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_3
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 398
+        width: 52
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28b78cf684b3ac44daecb0f16f09c447
+      internalID: -1668062163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_4
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 398
+        width: 70
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2c368b0c5c4f774690074c7adf0257d
+      internalID: 877149825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_5
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 397
+        width: 52
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7d2624092a9d7543a942156d28f389c
+      internalID: -449372492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_6
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 397
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda5c1a87b533a6468098282841d5a18
+      internalID: -1016958082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_7
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 396
+        width: 53
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9dadbac68005d2469cbd473bdca2bfd
+      internalID: -1508073787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_8
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 275
+        width: 72
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25654aa1aefa43f4b9866cf05f9d37ee
+      internalID: 1305425386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_9
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 275
+        width: 68
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bdfd5d118aecbd45b6584b2506af2e9
+      internalID: 448961184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_10
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 275
+        width: 54
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c543026cfe94da4d861b131e5b78c78
+      internalID: -1752056981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_11
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 275
+        width: 56
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29a79db9fe04326499d01a8a5ce21e1f
+      internalID: -571846851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_12
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 275
+        width: 72
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34145c6f0eaaef5428105686a80e612c
+      internalID: -1915484273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_13
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 273
+        width: 56
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d33d13e7e7110534d839753fbe7216e1
+      internalID: 1165469909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_14
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 273
+        width: 54
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dac3203a5a2a3244f964f17c4b5019ae
+      internalID: -774776013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_15
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 273
+        width: 56
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b309851531efc6841a5109c0ba904e6e
+      internalID: 742741522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_16
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 148
+        width: 74
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 191ba74b1bccbb2418b246bfda7030e4
+      internalID: -724243212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_17
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 148
+        width: 70
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8e51555e1f49fe4299af648bd60b5a9
+      internalID: -1549443523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_18
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 148
+        width: 56
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1821b2a8818e3fe488194e826d316f42
+      internalID: -1436058093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_19
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 148
+        width: 59
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1b81cf00d36c834f93bd70964925fb6
+      internalID: 1888015665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_20
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 148
+        width: 76
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4961e069ced5da643b9a3547b4895bcc
+      internalID: -1693162636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_21
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 146
+        width: 58
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 086bd496e2cc04c42bceddd0ce19ff7d
+      internalID: -1036996104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_22
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 146
+        width: 56
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13ae3db3c8b5f9e4e97efb0ec1df10de
+      internalID: -99138597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_23
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 146
+        width: 58
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c9265c81b6c0c4bbf37dcc1c9ceac9
+      internalID: 2115531928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_24
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 18
+        width: 74
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc492808ab768ed4196118e529b0b7ea
+      internalID: -696147338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_25
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 18
+        width: 70
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5f38a0534510a2468484976b3ca8378
+      internalID: -1733372060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_26
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 18
+        width: 56
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e46f59aba7ff0624c974c7ce63e4e06b
+      internalID: 1011054006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_27
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 18
+        width: 58
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c86b90b6ca68c744295535760b1d2efa
+      internalID: 1076969034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_28
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 18
+        width: 76
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d58780b508280a4e8c99978df660bf4
+      internalID: 1502913993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_29
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 16
+        width: 58
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57a9e4c1d2ffb3e4a959d670ab214d61
+      internalID: 2056026116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_30
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 16
+        width: 56
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed487f79452c8184d8c6653ae8c2fe09
+      internalID: -2072652747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_Anim_Shambler (1)_31
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 16
+        width: 58
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13149604d355e3b4aba8e6f9a19b4ccb
+      internalID: 893078568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2c2c1ef3d5901bb4f9ecb03009bd24b2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":4.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Death_Anim_Shambler (1)_0: -3261216220576951485
+      Death_Anim_Shambler (1)_1: -1481762110
+      Death_Anim_Shambler (1)_10: -1752056981
+      Death_Anim_Shambler (1)_11: -571846851
+      Death_Anim_Shambler (1)_12: -1915484273
+      Death_Anim_Shambler (1)_13: 1165469909
+      Death_Anim_Shambler (1)_14: -774776013
+      Death_Anim_Shambler (1)_15: 742741522
+      Death_Anim_Shambler (1)_16: -724243212
+      Death_Anim_Shambler (1)_17: -1549443523
+      Death_Anim_Shambler (1)_18: -1436058093
+      Death_Anim_Shambler (1)_19: 1888015665
+      Death_Anim_Shambler (1)_2: 443794472
+      Death_Anim_Shambler (1)_20: -1693162636
+      Death_Anim_Shambler (1)_21: -1036996104
+      Death_Anim_Shambler (1)_22: -99138597
+      Death_Anim_Shambler (1)_23: 2115531928
+      Death_Anim_Shambler (1)_24: -696147338
+      Death_Anim_Shambler (1)_25: -1733372060
+      Death_Anim_Shambler (1)_26: 1011054006
+      Death_Anim_Shambler (1)_27: 1076969034
+      Death_Anim_Shambler (1)_28: 1502913993
+      Death_Anim_Shambler (1)_29: 2056026116
+      Death_Anim_Shambler (1)_3: -1668062163
+      Death_Anim_Shambler (1)_30: -2072652747
+      Death_Anim_Shambler (1)_31: 893078568
+      Death_Anim_Shambler (1)_4: 877149825
+      Death_Anim_Shambler (1)_5: -449372492
+      Death_Anim_Shambler (1)_6: -1016958082
+      Death_Anim_Shambler (1)_7: -1508073787
+      Death_Anim_Shambler (1)_8: 1305425386
+      Death_Anim_Shambler (1)_9: 448961184
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -36,7 +36,6 @@ public class ShamblerEnemy : EnemyBase
 
     public void AttackBehavior()
     {
-        // Play oneshot attack sound here
         agent_reference.destination = in_range_to_attack_volume.point_of_collision;
         agent_reference.speed = movement_speed * 2;
         countdown_timer -= Time.deltaTime;
@@ -100,32 +99,32 @@ public class ShamblerEnemy : EnemyBase
             case (enemy_states.wander_state):
                 if (agent_reference.velocity == Vector3.zero)
                 {
-                    sprite_animation.Play("imp_idle");
+                    sprite_animation.Play("shambler_idle");
                 }
                 else
                 {
-                    sprite_animation.Play("imp_walk");
+                    sprite_animation.Play("shambler_walk");
                 }
                 WanderBehavior();
                 break;
             case (enemy_states.chase_state):
-                sprite_animation.Play("imp_walk");
+                sprite_animation.Play("shambler_walk");
                 ChaseBehavior();
                 break;
             case (enemy_states.attack_state):
-                sprite_animation.Play("imp_attack");
+                sprite_animation.Play("shambler_attack");
                 AttackBehavior();
                 break;
             case (enemy_states.hurt_state):
-                sprite_animation.Play("imp_hurt");
+                sprite_animation.Play("shambler_hurt");
                 HurtBehavior();
                 break;
             case (enemy_states.death_state):
-                sprite_animation.Play("imp_death");
+                sprite_animation.Play("shambler_death");
                 DeathBehavior();
                 break;
             case (enemy_states.cooldown_state):
-                sprite_animation.Play("imp_idle");
+                sprite_animation.Play("shambler_idle");
                 CoolDownBehavior();
                 break;
         }
