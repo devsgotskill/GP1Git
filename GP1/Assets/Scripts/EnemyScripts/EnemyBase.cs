@@ -268,14 +268,14 @@ public class EnemyBase : MonoBehaviour, IDamageable
         Debug.Log("YEOWCH");
     }
 
-    public void OrientTowardsPlayer()
+    public void OrientTowardsObject(Vector3 object_to_face_position)
     {
-        Vector3 look_towards_player = (player_transform_reference.position - transform.position).normalized;
-        look_towards_player.y = 0;
+        Vector3 look_towards_object = (object_to_face_position - transform.position).normalized;
+        look_towards_object.y = 0;
 
-        if (look_towards_player.sqrMagnitude > .01f)
+        if (look_towards_object.sqrMagnitude > .01f)
         {
-            Quaternion rotation = Quaternion.LookRotation(look_towards_player);
+            Quaternion rotation = Quaternion.LookRotation(look_towards_object);
             transform.rotation = Quaternion.Slerp(transform.rotation, rotation, 1);
         }
     }
@@ -300,9 +300,12 @@ public class EnemyBase : MonoBehaviour, IDamageable
         if (countdown_timer <= 0)
         {
             Vector3 next_position = SetWanderDestination(transform.position, wander_radius, -1);
-            agent_reference.SetDestination(next_position);
-            transform.LookAt(next_position);
-            countdown_timer = wander_time;
+            if (next_position.z != 0)
+            {
+                agent_reference.SetDestination(next_position);
+                OrientTowardsObject(next_position);
+                countdown_timer = wander_time;
+            }
         }
 
         if (player_detection_volume.is_detecting)

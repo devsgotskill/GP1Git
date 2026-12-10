@@ -26,20 +26,7 @@ public class AngleSpriteToPlayer : MonoBehaviour
         // Angle
         angle = Vector3.SignedAngle(target_direction, transform.forward, Vector3.up);
 
-        //flipping sprites
-        Vector3 temp_scale = Vector3.one;
-        if (angle > 0)
-        {
-            temp_scale.x *= -1f;
-        }
-
         last_index = GetIndex(angle);
-
-        //Sprite stuff
-        if (needs_to_be_flipped)
-        {
-            sprite_renderer.transform.localScale = temp_scale;
-        }
     }
 
     private int GetIndex(float angle)
