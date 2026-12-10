@@ -460,6 +460,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 020f04b3bed3c7a4cb7b78be141af056, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitBox
+  damage_amount: 20
 --- !u!1 &8593143006362625277
 GameObject:
   m_ObjectHideFlags: 0
