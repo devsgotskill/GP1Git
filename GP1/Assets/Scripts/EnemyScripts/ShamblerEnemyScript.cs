@@ -17,7 +17,7 @@ public class ShamblerEnemy : EnemyBase
 
     public void ChaseBehavior()
     {
-        OrientTowardsPlayer();
+        OrientTowardsObject(player_transform_reference.position);
         agent_reference.destination = player_transform_reference.position;
         agent_reference.speed = movement_speed;
 
@@ -50,7 +50,6 @@ public class ShamblerEnemy : EnemyBase
 
     public void HurtBehavior()
     {
-        // play oneshot hurt sfx
         agent_reference.isStopped = true;
         countdown_timer -= Time.deltaTime;
         if (countdown_timer <= 0) // switch to chase
@@ -62,7 +61,6 @@ public class ShamblerEnemy : EnemyBase
 
     public void DeathBehavior()
     {
-        // play oneshot death sfx
         agent_reference.velocity = Vector3.zero;
         agent_reference.isStopped = true;
         countdown_timer -= Time.deltaTime;
