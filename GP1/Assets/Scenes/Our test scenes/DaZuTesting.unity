@@ -437,6 +437,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI
       objectReference: {fileID: 0}
+    - target: {fileID: 6814194595413879842, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7918883554493990411, guid: a2612b68fa471b64caf1bd7ddd36ae32, type: 3}
       propertyPath: _player
       value: 
@@ -2027,15 +2031,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8849569858615056311, guid: 2219d43784b509447b407933c2203fdb, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.3
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 8849569858615056311, guid: 2219d43784b509447b407933c2203fdb, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.3
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 8849569858615056311, guid: 2219d43784b509447b407933c2203fdb, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.3
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 8849569858615056311, guid: 2219d43784b509447b407933c2203fdb, type: 3}
       propertyPath: m_LocalPosition.x

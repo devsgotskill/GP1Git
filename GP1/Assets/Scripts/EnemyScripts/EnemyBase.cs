@@ -334,8 +334,15 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
         if (countdown_timer <= 0)
         {
-            in_range_to_attack_volume.is_detecting = false;
-            TransitionState(enemy_states.chase_state, chase_time);
+            if (in_range_to_attack_volume.is_detecting)
+            {
+                TransitionState(enemy_states.attack_state, attack_time);
+            }
+            else
+            {
+                in_range_to_attack_volume.is_detecting = false;
+                TransitionState(enemy_states.chase_state, chase_time);
+            }
         }
     }
 
