@@ -171,9 +171,9 @@ MonoBehaviour:
   agent_reference: {fileID: 1060573574515331957}
   sprite_animation: {fileID: 5494906077523817991}
   chase_time: 10
-  attack_cooldown_time: 1
+  attack_cooldown_time: 2
   attack_time: 1
-  hurt_time: 1
+  hurt_time: 1.5
   death_anim_time: 0.45
   wander_time: 5
   wander_radius: 10

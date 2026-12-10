@@ -140,10 +140,10 @@ MonoBehaviour:
   agent_reference: {fileID: 5886735546805771618}
   sprite_animation: {fileID: 5424418382282100688}
   chase_time: 10
-  attack_cooldown_time: 0.5
+  attack_cooldown_time: 2
   attack_time: 1
-  hurt_time: 1
-  death_anim_time: 1
+  hurt_time: 1.5
+  death_anim_time: 0.45
   wander_time: 5
   wander_radius: 10
   player_detection_volume: {fileID: 3804648598120397545}
