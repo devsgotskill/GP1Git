@@ -300,9 +300,12 @@ public class EnemyBase : MonoBehaviour, IDamageable
         if (countdown_timer <= 0)
         {
             Vector3 next_position = SetWanderDestination(transform.position, wander_radius, -1);
-            agent_reference.SetDestination(next_position);
-            transform.LookAt(next_position.normalized);
-            countdown_timer = wander_time;
+            if (next_position.z != 0)
+            {
+                agent_reference.SetDestination(next_position);
+                transform.LookAt(next_position); // WEIRD FUCKASS BEHAVIOR
+                countdown_timer = wander_time;
+            }
         }
 
         if (player_detection_volume.is_detecting)

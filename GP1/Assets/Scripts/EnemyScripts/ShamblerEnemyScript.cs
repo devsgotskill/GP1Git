@@ -85,7 +85,7 @@ public class ShamblerEnemy : EnemyBase
             base.TakeDamage(damage);
         }
 
-        if (current_state == enemy_states.chase_state || current_state == enemy_states.wander_state)
+        if (current_state == enemy_states.chase_state || current_state == enemy_states.wander_state || current_state == enemy_states.cooldown_state )
         { // sets us into the hurt state (shit like animation or whatever) if it makes sense
             TransitionState(enemy_states.hurt_state, hurt_time);
         }

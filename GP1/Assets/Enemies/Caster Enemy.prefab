@@ -141,7 +141,7 @@ MonoBehaviour:
   chase_time: 10
   attack_cooldown_time: 1
   attack_time: 1
-  hurt_time: 0.5
+  hurt_time: 1
   death_anim_time: 0.45
   wander_time: 5
   wander_radius: 10
